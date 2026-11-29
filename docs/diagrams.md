@@ -32,11 +32,28 @@ path and the red node mark the one thing the diagram is about.
   text width (6.6 in) scales to about 0.6, so 11.5px prints at about 7pt.
 - Labels are sentence case and never letter-spaced. Write what the step does, not a category ("Counting", not
   "Processing").
+- Status is a grey mark and a word, never a colour: a filled dot for live, a half-filled one for in work, a dashed
+  ring for planned. Solid lines are live; dashed lines are not built or not open to the reader yet.
 - Every diagram has a numbered caption, like a figure (see [figures.md](figures.md)).
+- Check the look with the real fonts, in the built page or with `skills/omics-os-design/scripts/preview.sh`. A
+  converter without Manrope falls back to another font, and widths and wraps change.
+
+## Scenes
+
+When a diagram explains a product or a flow to a reader outside the company, draw a scene: the product screen with
+its real labels, the reader's own machine, and the one object that moves between them. A box that carries the name of
+a product tells that reader nothing. Keep nodes and arrows for parts that have no look of their own, such as the
+stages of a pipeline.
+
+The parts (window, numbered step, tool call, card, file tree, the object that crosses and more), the six rules that
+hold a set of scenes together and a specimen are in
+[the scene reference of the skill](../skills/omics-os-design/references/scenes.md). The code is
+`skills/omics-os-design/scripts/scene.py`: it reads the colours from `tokens/tokens.json`, refuses text below 7 pt
+at print size and raises an error when a label does not fit its box.
 
 ## Making one
 
-Draw the SVG by hand from `example.svg`, or in any editor that exports SVG. Set the font family to
+Draw the SVG by hand from `example.svg`, with `scene.py`, or in any editor that exports SVG. Set the font family to
 `Manrope, Arial, sans-serif` and `JetBrains Mono, Menlo, monospace`. For a PDF, embed the fonts from
 [`assets/fonts/`](../assets/fonts/) or convert text to outlines. Run the palette check on the result:
 

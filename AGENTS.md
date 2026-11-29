@@ -12,7 +12,7 @@ publish.
 | `docs/` | One short guide per output: voice, report, white paper, slides, figures, diagrams, UI, logo, video |
 | `templates/` | Working templates (report, LaTeX, Slidev, diagrams) that use only `tokens/` |
 | `assets/` | Logo copies and fonts with their licence files |
-| `skills/omics-os-design/` | The routing skill for agents |
+| `skills/omics-os-design/` | The routing skill for agents, with the scene parts (`scripts/scene.py`) and their reference |
 | `specimen/` | The specimen sheet, printed to PDF |
 | `scripts/` | Build and check scripts (Node, no framework) |
 | `test/` | `node --test` tests |

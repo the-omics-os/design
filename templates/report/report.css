@@ -56,6 +56,22 @@ figcaption { font-size: 8.5pt; line-height: 12pt; color: var(--omics-grey); marg
 .figrow { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; align-items: start; break-inside: avoid; }
 .figrow figure { margin-bottom: 8pt; }
 
+/* A story block: a heading, two sentences and their figure stay on one page. */
+.scene { break-inside: avoid; margin-top: 12pt; }
+.scene h3 { margin-top: 0; }
+.scene figure { margin-top: 6pt; }
+
+/* Status beside a heading, in a sentence or in a table cell: a grey mark and a word, never a colour.
+   live: built and open. progress: in work. planned: not built or not open yet. */
+.status { font-size: 8.5pt; line-height: 12pt; font-weight: 500; color: var(--omics-grey); white-space: nowrap; }
+.status::before { content: ""; display: inline-block; box-sizing: border-box; width: 6.5pt; height: 6.5pt;
+                  margin-right: 4pt; border-radius: 50%; vertical-align: -0.5pt;
+                  border: 1px solid var(--omics-graphite); }
+.status.live::before { background: var(--omics-graphite); }
+.status.progress::before { background: linear-gradient(90deg, var(--omics-graphite) 50%, transparent 50%); }
+.status.planned::before { border: 1px dashed var(--omics-ash); }
+h3 .status { float: right; margin-top: 2.5pt; }
+
 /* Tables: one rule under the head, hairlines between rows, numbers in tabular figures. */
 table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt 0; font-size: 8.5pt; line-height: 11pt;
         break-inside: avoid; }
