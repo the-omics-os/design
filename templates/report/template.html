@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="$if(lang)$$lang$$else$en$endif$">
+<head>
+<meta charset="utf-8">
+<title>$pagetitle$</title>
+$for(css)$
+<link rel="stylesheet" href="$css$">
+$endfor$
+<style>
+@page {
+  size: $if(paper)$$paper$$else$A4$endif$;
+  @bottom-left { content: "$footer$"; }
+}
+</style>
+</head>
+<body>
+<header class="brand">
+<img class="mark" src="$logo$" alt="Omics-OS logo"><span class="word">Omics-OS</span>
+<span class="meta">$header$</span>
+</header>
+$body$
+</body>
+</html>

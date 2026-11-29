@@ -1,0 +1,86 @@
+/* Omics-OS slide theme. Colours, fonts and radii come from tokens/omics.css; nothing here adds a colour.
+   Canvas 980 x 551 px. Sizes follow tokens/pptx.json, read as px on this canvas (1 px is about 0.98 pt of a
+   13.333 x 7.5 in slide), so a Slidev deck and its PPTX copy match. */
+@import '../../../../tokens/omics.css';
+
+@font-face {
+  font-family: Manrope;
+  src: url('../../../../assets/fonts/Manrope%5Bwght%5D.ttf') format('truetype');
+  font-weight: 200 800;
+  font-display: block;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../../../assets/fonts/JetBrainsMono%5Bwght%5D.ttf') format('truetype');
+  font-weight: 100 800;
+  font-display: block;
+}
+
+/* The deck tokens of the pitch decks (--os-*), mapped onto the design tokens. `.dark` on a slide (frontmatter
+   `tone: dark`) switches the semantic tokens, and these follow. */
+.os-slide {
+  --os-ink: var(--foreground);
+  --os-ink-2: var(--secondary-foreground);
+  --os-mute: var(--muted-foreground);
+  --os-faint: var(--omics-ash);
+  --os-line: var(--border);
+  --os-cool: var(--omics-haze);
+  --os-paper: var(--background);
+  --os-red: var(--primary);
+  --os-red-text: var(--primary-strong);
+  --os-orange: var(--os-red); /* older decks use this name for the same red */
+  --os-mono: var(--omics-font-mono);
+  --os-x: 48px; /* side margin */
+}
+.os-slide.dark { --os-faint: var(--omics-dark-muted-foreground); --os-cool: var(--omics-dark-raised); }
+
+.slidev-layout.os-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 40px var(--os-x) 64px;
+  overflow: hidden;
+  background: var(--os-paper);
+  color: var(--os-ink);
+  font-family: var(--omics-font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  font-feature-settings: 'tnum' 0;
+}
+
+/* Type: plain titles, no line above them, no gradient text. */
+.os-slide h1 { margin: 0 0 24px; font-size: 27px; font-weight: 550; line-height: 1.15; letter-spacing: -0.01em; color: var(--os-ink); }
+.os-slide h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--os-ink); }
+.os-slide p, .os-slide li { margin: 0 0 8px; font-size: 13px; color: var(--os-ink-2); }
+.os-slide ul { margin: 0 0 8px; padding-left: 16px; }
+.os-slide li { padding-left: 2px; }
+.os-slide li::marker { color: var(--os-mute); }
+.os-slide strong { font-weight: 600; color: var(--os-ink); }
+.os-slide a { color: inherit; text-decoration: underline; text-decoration-color: var(--os-line); text-underline-offset: 2px; }
+.os-slide .lead { font-size: 15px; line-height: 1.45; color: var(--os-ink-2); }
+.os-slide .fine { font-size: 10px; line-height: 1.45; color: var(--os-mute); }
+/* The one key result on a slide. */
+.os-slide .key { color: var(--os-red-text); font-weight: 600; }
+
+/* Tables: hairlines, no fills, no vertical rules, right-aligned tabular numbers. */
+.os-slide table { width: 100%; margin-bottom: 8px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.os-slide th { padding: 0 12px 8px 0; border-bottom: 1px solid var(--os-ink-2); font-weight: 600; text-align: left; color: var(--os-ink); }
+.os-slide td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--os-line); color: var(--os-ink-2); }
+.os-slide th[align='right'], .os-slide td[align='right'] { text-align: right; }
+.os-slide th:last-child, .os-slide td:last-child { padding-right: 0; }
+
+/* Code: JetBrains Mono on a borderless panel. */
+.os-slide code { font-family: var(--omics-font-mono); font-size: 0.9em; font-variant-ligatures: none; }
+.os-slide pre, .os-slide .slidev-code { margin: 0 0 8px; padding: 10px 12px !important; border-radius: var(--radius-document);
+  background: var(--secondary) !important; font-size: 11px; line-height: 1.5; }
+.os-slide :not(pre) > code { padding: 1px 4px; border-radius: 4px; background: var(--secondary); }
+
+/* Figures keep their aspect ratio: contain, never cover, so no axis is cut. */
+.os-figure { display: flex; flex-direction: column; min-height: 0; margin: 0; }
+.os-figure img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: left top; }
+.os-figure figcaption { margin-top: 6px; font-size: 10px; line-height: 1.45; color: var(--os-mute); }
+.os-figure figcaption b { font-weight: 600; color: var(--os-ink); }
+
+/* Export guard. setup/main.ts sets html.print while Slidev exports; put any print-only override here, never in
+   @media print. The theme has no shadows, blur or blend modes; scripts/check-print-effects.mjs keeps it so. */
+html.print .os-slide * { animation: none !important; transition: none !important; }

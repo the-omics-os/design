@@ -1,0 +1,104 @@
+/* Omics-OS report: print styles for pandoc HTML printed by headless Chrome. Colours and fonts come from tokens/ and
+   assets/ only. Print sizes are set here and listed in docs/report.md. Red marks only the one key result. */
+@import "../../tokens/omics.css";
+
+@font-face {
+  font-family: Manrope;
+  src: url("../../assets/fonts/Manrope[wght].ttf") format("truetype");
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../assets/fonts/JetBrainsMono[wght].ttf") format("truetype");
+  font-weight: 100 800;
+}
+
+@page {
+  margin: 18mm 18mm 20mm 18mm;
+  @bottom-left { font: 400 8pt/1 Manrope, Arial, sans-serif; color: var(--omics-grey); }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 500 8pt/1 Manrope, Arial, sans-serif;
+                  font-variant-numeric: tabular-nums; color: var(--omics-grey); }
+}
+
+html { font: 400 10pt/15pt var(--omics-font-sans); color: var(--omics-ink); background: var(--omics-white);
+       font-kerning: normal; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+p, li { margin: 0 0 6pt 0; max-width: 46em; text-wrap: pretty; }
+ul, ol { padding-left: 14pt; margin: 0 0 6pt 0; }
+strong, b { font-weight: 650; }
+a { color: inherit; text-decoration-color: var(--omics-silver); }
+
+/* Header: the mark, the word and one line of context. No eyebrow above the title. */
+header.brand { display: flex; align-items: center; gap: 6pt; padding-bottom: 6pt; margin-bottom: 16pt;
+               border-bottom: 1px solid var(--omics-line); }
+header.brand img.mark { height: 18pt; width: auto; margin: -3pt -2pt -3pt -4pt; }
+header.brand .word { font-weight: 650; font-size: 11pt; letter-spacing: -0.01em; }
+header.brand .meta { margin-left: auto; color: var(--omics-grey); font-size: 8.5pt; }
+
+/* Type roles at print size */
+h1 { font-size: 24pt; line-height: 28pt; font-weight: 550; letter-spacing: -0.01em; margin: 0 0 6pt 0;
+     max-width: 30em; text-wrap: balance; }
+h2 { font-size: 16pt; line-height: 20pt; font-weight: 550; letter-spacing: -0.01em; margin: 18pt 0 6pt 0;
+     padding-top: 10pt; border-top: 1px solid var(--omics-line); break-after: avoid; text-wrap: balance; }
+h3 { font-size: 12pt; line-height: 16pt; font-weight: 600; margin: 12pt 0 4pt 0; break-after: avoid; }
+p.lead { font-size: 12pt; line-height: 17pt; max-width: 40em; }
+.runline { font-size: 8.5pt; line-height: 12pt; color: var(--omics-grey); margin-bottom: 12pt; }
+.runline p { margin: 0; max-width: none; }
+.newpage { break-before: page; }
+.key { color: var(--omics-primary-text); font-weight: 650; }
+.muted { color: var(--omics-grey); }
+
+/* Figures: numbered captions under the figure; two figures can share a row. */
+figure { margin: 4pt 0 12pt 0; break-inside: avoid; }
+figure img { display: block; max-width: 100%; height: auto; }
+figcaption { font-size: 8.5pt; line-height: 12pt; color: var(--omics-grey); margin-top: 4pt; max-width: 46em;
+             text-wrap: pretty; }
+.figrow { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; align-items: start; break-inside: avoid; }
+.figrow figure { margin-bottom: 8pt; }
+
+/* Tables: one rule under the head, hairlines between rows, numbers in tabular figures. */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt 0; font-size: 8.5pt; line-height: 11pt;
+        break-inside: avoid; }
+th { text-align: left; font-weight: 600; vertical-align: bottom; border-bottom: 1px solid var(--omics-char); }
+th, td { padding: 3pt 6pt 3pt 0; }
+td { border-bottom: 1px solid var(--omics-line); vertical-align: top; font-variant-numeric: tabular-nums; }
+td:last-child, th:last-child { padding-right: 0; }
+caption { caption-side: top; text-align: left; font-size: 8.5pt; color: var(--omics-grey); padding-bottom: 4pt; }
+
+/* Code: what the reader types or installs, on a Paper panel. */
+code { font-family: var(--omics-font-mono); font-size: 8.5pt; font-variant-ligatures: none;
+       font-feature-settings: "liga" 0, "calt" 0; }
+pre { background: var(--omics-paper); border-radius: var(--radius-document); padding: 8pt 10pt; margin: 4pt 0 10pt 0;
+      font-size: 8.5pt; line-height: 12pt; white-space: pre-wrap; break-inside: avoid; }
+pre code { font-size: inherit; }
+
+/* KPI matrix: the customer's items as rows, in the order of their list; samples as equal columns. A cell may stack
+   the main value (Ink) over a second value (Grey, smaller). */
+table.matrix { table-layout: fixed; margin-top: 6pt; }
+table.matrix col.lab { width: 24%; }
+table.matrix th, table.matrix td { padding: 3pt 4pt 3pt 0; text-align: right; }
+table.matrix th.lab, table.matrix td.lab { text-align: left; }
+table.matrix tbody th.lab { font-weight: 600; border-bottom: 1px solid var(--omics-line); vertical-align: top; }
+table.matrix .n { display: inline-block; min-width: 12pt; color: var(--omics-grey); font-weight: 500;
+                  font-variant-numeric: tabular-nums; }
+table.matrix .unit { display: block; margin-left: 12pt; font-weight: 400; color: var(--omics-grey); font-size: 8pt; }
+table.matrix td b { display: block; font-weight: 600; }
+table.matrix td .sub { display: block; color: var(--omics-grey); font-size: 8pt; }
+table.matrix thead tr.groups th { font-weight: 600; text-align: center; color: var(--omics-grey);
+                                  border-bottom: 1px solid var(--omics-line); padding-bottom: 2pt; }
+table.matrix thead tr.groups th.lab { border-bottom: none; }
+table.matrix thead tr.samples th .id { display: block; font-size: 12pt; line-height: 14pt; font-weight: 650;
+                                       font-variant-numeric: tabular-nums; }
+table.matrix thead tr.samples th .name { display: block; font-weight: 400; color: var(--omics-grey); }
+table.matrix thead tr.samples th.key .id { color: var(--omics-primary-text); }
+table.matrix .split { border-left: 1px solid var(--omics-line); }
+table.matrix tr.block > * { border-top: 1px solid var(--omics-ash); }
+
+/* Short notes keyed to the item numbers, in two columns under the matrix. */
+.notes { columns: 2; column-gap: 18pt; font-size: 8.5pt; line-height: 12pt; margin: 6pt 0; }
+.notes p { max-width: none; margin: 0 0 5pt 0; break-inside: avoid; }
+.notes .n { display: inline-block; min-width: 12pt; color: var(--omics-grey); font-weight: 600; }
+
+.disclaimer { margin-top: 16pt; padding-top: 6pt; border-top: 1px solid var(--omics-line); font-size: 8pt;
+               line-height: 11pt; color: var(--omics-grey); break-inside: avoid; }
+.disclaimer p { margin: 0; max-width: none; }

@@ -1,0 +1,18 @@
+{
+  "name": "slidev-theme-omics-os",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Omics-OS slide theme: white, grey and one red, Manrope and JetBrains Mono, on a 980 x 551 canvas.",
+  "keywords": ["slidev-theme"],
+  "engines": { "slidev": ">=53.0.0" },
+  "slidev": {
+    "colorSchema": "light",
+    "defaults": {
+      "aspectRatio": "16/9",
+      "canvasWidth": 980,
+      "transition": "none",
+      "lineNumbers": false,
+      "fonts": { "sans": "Manrope", "mono": "JetBrains Mono", "provider": "none" }
+    }
+  }
+}

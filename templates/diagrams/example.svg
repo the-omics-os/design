@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 32 760 240" width="760" height="240" font-family="Manrope, Arial, sans-serif" font-size="11.5" fill="#121212">
+  <title>From samples to report: an example diagram in the Omics-OS style</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8C8C8C"/></marker>
+    <marker id="arrow-key" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#CC2C18"/></marker>
+  </defs>
+
+  <!-- Groups: borderless Paper panels with a plain label -->
+  <rect x="0" y="36" width="172" height="232" rx="6" fill="#F7F7F7"/>
+  <text x="16" y="60" font-size="12" font-weight="600" fill="#404040">In the lab</text>
+  <rect x="200" y="36" width="272" height="232" rx="6" fill="#F7F7F7"/>
+  <text x="216" y="60" font-size="12" font-weight="600" fill="#404040">Analysis run</text>
+  <text x="522" y="60" font-size="12" font-weight="600" fill="#404040">Delivered</text>
+
+  <!-- Nodes: white, 1px Line border, 6px radius; title in Ink, detail in Grey, identifiers in mono -->
+  <rect x="16.5" y="76.5" width="139" height="58" rx="6" fill="#FFFFFF" stroke="#E0E0E0"/>
+  <text x="28" y="100" font-size="13" font-weight="600">Samples</text>
+  <text x="28" y="119" fill="#636363">6, three per group</text>
+  <rect x="16.5" y="186.5" width="139" height="58" rx="6" fill="#FFFFFF" stroke="#E0E0E0"/>
+  <text x="28" y="210" font-size="13" font-weight="600">Sequencing</text>
+  <text x="28" y="229" fill="#636363">paired-end 2 × 100</text>
+
+  <rect x="216.5" y="76.5" width="239" height="46" rx="6" fill="#FFFFFF" stroke="#E0E0E0"/>
+  <text x="228" y="98" font-size="13" font-weight="600">Alignment</text>
+  <text x="228" y="114" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" fill="#636363">STAR 2.7.11b</text>
+  <rect x="216.5" y="136.5" width="239" height="46" rx="6" fill="#FFFFFF" stroke="#E0E0E0"/>
+  <text x="228" y="158" font-size="13" font-weight="600">Counting</text>
+  <text x="228" y="174" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" fill="#636363">featureCounts 2.0.6</text>
+  <rect x="216.5" y="196.5" width="239" height="46" rx="6" fill="#FFFFFF" stroke="#E0E0E0"/>
+  <text x="228" y="218" font-size="13" font-weight="600">Differential expression</text>
+  <text x="228" y="234" font-family="JetBrains Mono, Menlo, monospace" font-size="11.5" fill="#636363">DESeq2 1.42.0</text>
+
+  <!-- The one key node: red-50 fill, red border, title in red-600 -->
+  <rect x="522.5" y="76.5" width="236" height="70" rx="6" fill="#FFF4F2" stroke="#CC2C18" stroke-width="1.25"/>
+  <text x="534" y="100" font-size="13" font-weight="600" fill="#B32615">Report</text>
+  <text x="534" y="119" fill="#404040">the finding, two figures,</text>
+  <text x="534" y="134" fill="#404040">your KPI matrix</text>
+  <rect x="522.5" y="164.5" width="236" height="46" rx="6" fill="#FFFFFF" stroke="#E0E0E0"/>
+  <text x="534" y="186" font-size="13" font-weight="600">Technical notes</text>
+  <text x="534" y="202" fill="#636363">tables, checks and methods</text>
+  <!-- Optional or not yet done: dashed Silver border, Grey text -->
+  <rect x="522.5" y="222.5" width="236" height="46" rx="6" fill="#FFFFFF" stroke="#C2C2C2" stroke-dasharray="4 3"/>
+  <text x="534" y="244" font-size="13" font-weight="600" fill="#636363">Pathway analysis</text>
+  <text x="534" y="260" fill="#636363">on request</text>
+
+  <!-- Arrows: 1.25px Ash with a small filled head; the key path is red -->
+  <g stroke="#8C8C8C" stroke-width="1.25" fill="none" marker-end="url(#arrow)">
+    <path d="M86 135 L86 182"/>
+    <path d="M156 215 C186 215 186 100 212 100"/>
+    <path d="M336 123 L336 132"/>
+    <path d="M336 183 L336 192"/>
+    <path d="M456 220 C490 220 490 188 518 188"/>
+  </g>
+  <path d="M456 220 C490 220 490 246 518 246" stroke="#8C8C8C" stroke-width="1.25" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M456 220 C492 220 488 112 518 112" stroke="#CC2C18" stroke-width="1.5" fill="none" marker-end="url(#arrow-key)"/>
+</svg>

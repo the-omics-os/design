@@ -1,0 +1,427 @@
+{
+  "_comment": "Generated from DESIGN.md by scripts/build-tokens.mjs. Do not edit.",
+  "template": {
+    "layout": {
+      "colorway": [
+        "#404040",
+        "#CC2C18",
+        "#0BAA6B",
+        "#CC9D0D",
+        "#C91A6D",
+        "#F7A696",
+        "#93DAB3",
+        "#F2C777"
+      ],
+      "font": {
+        "family": "Manrope, Arial, sans-serif",
+        "size": 14,
+        "color": "#121212"
+      },
+      "paper_bgcolor": "#FFFFFF",
+      "plot_bgcolor": "#FFFFFF",
+      "xaxis": {
+        "gridcolor": "#EBEBEB",
+        "linecolor": "#E0E0E0",
+        "zerolinecolor": "#E0E0E0",
+        "tickcolor": "#E0E0E0",
+        "tickfont": {
+          "color": "#636363"
+        },
+        "title": {
+          "font": {
+            "color": "#121212"
+          }
+        }
+      },
+      "yaxis": {
+        "gridcolor": "#EBEBEB",
+        "linecolor": "#E0E0E0",
+        "zerolinecolor": "#E0E0E0",
+        "tickcolor": "#E0E0E0",
+        "tickfont": {
+          "color": "#636363"
+        },
+        "title": {
+          "font": {
+            "color": "#121212"
+          }
+        }
+      },
+      "legend": {
+        "bgcolor": "rgba(0,0,0,0)"
+      },
+      "colorscale": {
+        "sequential": [
+          [
+            0,
+            "#E0E0E0"
+          ],
+          [
+            0.1667,
+            "#FFE6E1"
+          ],
+          [
+            0.3333,
+            "#F7A696"
+          ],
+          [
+            0.5,
+            "#EE6853"
+          ],
+          [
+            0.6667,
+            "#CC2C18"
+          ],
+          [
+            0.8333,
+            "#8C1E10"
+          ],
+          [
+            1,
+            "#431009"
+          ]
+        ],
+        "sequentialminus": [
+          [
+            0,
+            "#E0E0E0"
+          ],
+          [
+            0.1667,
+            "#FFE6E1"
+          ],
+          [
+            0.3333,
+            "#F7A696"
+          ],
+          [
+            0.5,
+            "#EE6853"
+          ],
+          [
+            0.6667,
+            "#CC2C18"
+          ],
+          [
+            0.8333,
+            "#8C1E10"
+          ],
+          [
+            1,
+            "#431009"
+          ]
+        ],
+        "diverging": [
+          [
+            0,
+            "#005732"
+          ],
+          [
+            0.1667,
+            "#0BAA6B"
+          ],
+          [
+            0.3333,
+            "#D9F7E5"
+          ],
+          [
+            0.5,
+            "#FFFFFF"
+          ],
+          [
+            0.6667,
+            "#FDE3EC"
+          ],
+          [
+            0.8333,
+            "#C91A6D"
+          ],
+          [
+            1,
+            "#8E0049"
+          ]
+        ]
+      },
+      "coloraxis": {
+        "colorscale": [
+          [
+            0,
+            "#E0E0E0"
+          ],
+          [
+            0.1667,
+            "#FFE6E1"
+          ],
+          [
+            0.3333,
+            "#F7A696"
+          ],
+          [
+            0.5,
+            "#EE6853"
+          ],
+          [
+            0.6667,
+            "#CC2C18"
+          ],
+          [
+            0.8333,
+            "#8C1E10"
+          ],
+          [
+            1,
+            "#431009"
+          ]
+        ],
+        "colorbar": {
+          "outlinewidth": 0,
+          "tickfont": {
+            "color": "#636363"
+          }
+        }
+      }
+    },
+    "data": {
+      "heatmap": [
+        {
+          "colorscale": [
+            [
+              0,
+              "#FFFFFF"
+            ],
+            [
+              0.1667,
+              "#FFE6E1"
+            ],
+            [
+              0.3333,
+              "#F7A696"
+            ],
+            [
+              0.5,
+              "#EE6853"
+            ],
+            [
+              0.6667,
+              "#CC2C18"
+            ],
+            [
+              0.8333,
+              "#8C1E10"
+            ],
+            [
+              1,
+              "#431009"
+            ]
+          ],
+          "colorbar": {
+            "outlinewidth": 0,
+            "tickfont": {
+              "color": "#636363"
+            }
+          }
+        }
+      ],
+      "contour": [
+        {
+          "colorscale": [
+            [
+              0,
+              "#FFFFFF"
+            ],
+            [
+              0.1667,
+              "#FFE6E1"
+            ],
+            [
+              0.3333,
+              "#F7A696"
+            ],
+            [
+              0.5,
+              "#EE6853"
+            ],
+            [
+              0.6667,
+              "#CC2C18"
+            ],
+            [
+              0.8333,
+              "#8C1E10"
+            ],
+            [
+              1,
+              "#431009"
+            ]
+          ],
+          "colorbar": {
+            "outlinewidth": 0,
+            "tickfont": {
+              "color": "#636363"
+            }
+          }
+        }
+      ],
+      "histogram2d": [
+        {
+          "colorscale": [
+            [
+              0,
+              "#FFFFFF"
+            ],
+            [
+              0.1667,
+              "#FFE6E1"
+            ],
+            [
+              0.3333,
+              "#F7A696"
+            ],
+            [
+              0.5,
+              "#EE6853"
+            ],
+            [
+              0.6667,
+              "#CC2C18"
+            ],
+            [
+              0.8333,
+              "#8C1E10"
+            ],
+            [
+              1,
+              "#431009"
+            ]
+          ],
+          "colorbar": {
+            "outlinewidth": 0,
+            "tickfont": {
+              "color": "#636363"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "categories": {
+    "colorway": [
+      "#404040",
+      "#CC2C18",
+      "#0BAA6B",
+      "#CC9D0D",
+      "#C91A6D",
+      "#F7A696",
+      "#93DAB3",
+      "#F2C777"
+    ],
+    "extension": [
+      "#8C1E10",
+      "#005732",
+      "#844B00",
+      "#8E0049",
+      "#F3A3BB",
+      "#8C8C8C"
+    ],
+    "max": 14
+  },
+  "scales": {
+    "sequential": [
+      [
+        0,
+        "#FFFFFF"
+      ],
+      [
+        0.1667,
+        "#FFE6E1"
+      ],
+      [
+        0.3333,
+        "#F7A696"
+      ],
+      [
+        0.5,
+        "#EE6853"
+      ],
+      [
+        0.6667,
+        "#CC2C18"
+      ],
+      [
+        0.8333,
+        "#8C1E10"
+      ],
+      [
+        1,
+        "#431009"
+      ]
+    ],
+    "sequential-expression": [
+      [
+        0,
+        "#E0E0E0"
+      ],
+      [
+        0.1667,
+        "#FFE6E1"
+      ],
+      [
+        0.3333,
+        "#F7A696"
+      ],
+      [
+        0.5,
+        "#EE6853"
+      ],
+      [
+        0.6667,
+        "#CC2C18"
+      ],
+      [
+        0.8333,
+        "#8C1E10"
+      ],
+      [
+        1,
+        "#431009"
+      ]
+    ],
+    "diverging": [
+      [
+        0,
+        "#005732"
+      ],
+      [
+        0.1667,
+        "#0BAA6B"
+      ],
+      [
+        0.3333,
+        "#D9F7E5"
+      ],
+      [
+        0.5,
+        "#FFFFFF"
+      ],
+      [
+        0.6667,
+        "#FDE3EC"
+      ],
+      [
+        0.8333,
+        "#C91A6D"
+      ],
+      [
+        1,
+        "#8E0049"
+      ]
+    ]
+  },
+  "volcano": {
+    "ns": "#E0E0E0",
+    "down": "#0BAA6B",
+    "up": "#C91A6D",
+    "key": "#CC2C18",
+    "threshold": "#121212"
+  }
+}

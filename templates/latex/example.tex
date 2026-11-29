@@ -1,0 +1,85 @@
+% Example white paper for the Omics-OS LaTeX template. The data are invented.
+% Build: latexmk -xelatex -interaction=nonstopmode example.tex
+\documentclass[a4paper]{article}
+\usepackage{omics-paper}
+
+\title{Choosing a read floor for bulk RNA-seq}
+\omicslead{How many reads a sample needs before more reads stop finding more genes, and how to set the floor a study
+checks against.}
+\author{Omics-OS · Example white paper}
+\date{26 November 2026}
+\omicsshorttitle{Choosing a read floor for bulk RNA-seq}
+\omicsfooter{Omics-OS · Example data, invented for this template}
+\hypersetup{pdftitle={Choosing a read floor for bulk RNA-seq}, pdfauthor={Omics-OS}}
+
+\begin{document}
+\maketitle
+
+\section{The question}
+
+A read floor is the number of reads a sample must reach before it enters the analysis. Set it too low and samples
+with too few reads miss genes that are expressed; set it too high and good samples are sequenced again for little
+gain. This paper shows one way to set it from the study's own data: draw how many genes each sample detects as its
+reads grow, and put the floor where the curve flattens.
+
+The example uses invented numbers for 48 samples. The method is the same for a real study; only the curve changes.
+
+\section{Genes detected against reads}
+
+For each sample, we draw random subsets of its reads at 1 to 40 million and count the genes with 10 or more reads.
+The median over the samples gives the curve in Figure~\ref{fig:saturation}. It rises fast, then flattens: past
+20 million reads, each further million finds fewer than 100 new genes.
+
+\begin{figure}[!ht]
+  \includegraphics[width=\linewidth]{figures/fig1_saturation.pdf}
+  \caption{Genes detected against reads per sample, median of 48 samples (invented data). The dashed line is the
+  floor this paper recommends. Data: \texttt{qc/saturation.tsv}.}
+  \label{fig:saturation}
+\end{figure}
+
+\section{What each floor costs}
+
+Table~\ref{tab:floors} sets the genes a floor reaches against the samples that pass it. At 20 million reads, a sample
+detects \omicskey{96.4\,\% of the plateau}, and 44 of the 48 samples pass. Raising the floor to 30 million gains
+2.9 percentage points and loses 13 more samples.
+
+\begin{table}[ht]
+  \caption{Genes detected and samples passing at five read floors (invented data).}
+  \label{tab:floors}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \textbf{Floor, million reads} & \textbf{Genes detected} & \textbf{Share of plateau} & \textbf{Samples passing} \\
+    \omicsheadrule
+    5 & 8,707 & 56.5\,\% & 48 of 48 \\ \omicsrowrule
+    10 & 12,491 & 81.1\,\% & 47 of 48 \\ \omicsrowrule
+    \textbf{20} & \textbf{14,851} & \omicskey{96.4\,\%} & \textbf{44 of 48} \\ \omicsrowrule
+    30 & 15,296 & 99.3\,\% & 31 of 48 \\ \omicsrowrule
+    40 & 15,380 & 99.9\,\% & 12 of 48 \\ \omicsendrule
+  \end{tabular*}
+\end{table}
+
+\section{How to set the floor in a study}
+
+\subsection{Draw the curve}
+
+Run the saturation step on the first batch of samples. It writes one row per sample and read depth:
+
+\begin{omicscode}
+python saturation.py counts/ --depths 1,2,5,10,20,30,40 --out qc/saturation.tsv
+\end{omicscode}
+
+\subsection{Pick the point and write it down}
+
+\begin{itemize}
+  \item Put the floor where the median curve reaches about 95\,\% of its plateau. Below that point, each further
+  million reads still finds more than 100 genes.
+  \item Check how many samples pass. If more than one in ten fails, sequence deeper or lower the floor and say why.
+  \item Record the floor, the date and the curve it came from with the study, so every later report checks the same
+  number.
+\end{itemize}
+
+\section{Limits}
+
+The curve depends on the tissue, the library kit and the gene annotation. A floor set on one study does not carry over
+to another without its own curve. Counting a gene at 10 reads is a choice; at 5 reads, the curve flattens later.
+
+\end{document}

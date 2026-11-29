@@ -1,0 +1,19 @@
+{
+  "name": "omics-os-slides-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev example.md",
+    "build": "slidev build example.md",
+    "export": "slidev export example.md --output example.pdf",
+    "check:print": "node scripts/check-print-effects.mjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.0.0",
+    "vue": "3.5.44"
+  },
+  "devDependencies": {
+    "@slidev/types": "53.0.0",
+    "playwright-chromium": "1.64.1"
+  }
+}

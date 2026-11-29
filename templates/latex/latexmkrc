@@ -1,0 +1,7 @@
+# XeLaTeX, with tokens/ on the search path. Before each run, cut the fonts and the logo (assets.py) and draw the
+# figures (figures.py) into build-assets/ and figures/.
+$pdf_mode = 5;
+ensure_path('TEXINPUTS', '../../tokens//');
+my @py = ('uv', 'run', '--quiet', '--no-project', '--with', 'matplotlib>=3.8', '--with', 'fonttools', 'python', '-I');
+system(@py, 'assets.py', 'build-assets') == 0 or die "assets.py failed\n";
+system(@py, 'figures.py', 'build-assets', 'figures') == 0 or die "figures.py failed\n";

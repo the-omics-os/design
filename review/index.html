@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omics-OS design: templates for review</title>
+<link rel="stylesheet" href="../tokens/omics.css">
+<style>
+@font-face { font-family: Manrope; src: url("../assets/fonts/Manrope%5Bwght%5D.ttf") format("truetype"); font-weight: 200 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/JetBrainsMono%5Bwght%5D.ttf") format("truetype"); font-weight: 100 800; }
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--omics-font-sans); font-size: 10pt; line-height: 15pt; color: var(--foreground);
+       background: var(--background); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+code { font-family: var(--omics-font-mono); font-size: 8.5pt; font-variant-ligatures: none; }
+.page { width: 210mm; height: 297mm; padding: 18mm 18mm 20mm; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.page > footer { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between;
+                 font-size: 8pt; color: var(--muted-foreground); }
+header.brand { display: flex; align-items: center; gap: 6pt; padding-bottom: 6pt; margin-bottom: 16pt;
+               border-bottom: 1px solid var(--border); }
+header.brand img { height: 18pt; margin: -3pt -2pt -3pt -4pt; }
+header.brand .word { font-weight: 650; font-size: 11pt; letter-spacing: -0.01em; }
+header.brand .meta { margin-left: auto; color: var(--muted-foreground); font-size: 8.5pt; }
+h1 { font-size: 24pt; line-height: 28pt; font-weight: 550; letter-spacing: -0.01em; margin: 0 0 6pt; }
+h2 { font-size: 16pt; line-height: 20pt; font-weight: 550; letter-spacing: -0.01em; margin: 18pt 0 6pt;
+     padding-top: 10pt; border-top: 1px solid var(--border); }
+p { margin: 0 0 6pt; }
+.lead { font-size: 12pt; line-height: 17pt; color: var(--foreground); max-width: 38em; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 12pt; }
+th { text-align: left; font-weight: 600; padding: 4pt 8pt 4pt 0; border-bottom: 1px solid var(--foreground); }
+td { padding: 5pt 8pt 5pt 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+td.n { text-align: right; font-feature-settings: "tnum" 1; white-space: nowrap; }
+ol { margin: 0; padding-left: 14pt; } li { margin-bottom: 4pt; }
+.stack figure { width: 140mm; margin: 14pt auto 0; }
+figure { margin: 0; }
+figure img, figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 8.5pt; line-height: 12pt; color: var(--muted-foreground); margin-top: 4pt; }
+figcaption b { color: var(--foreground); font-weight: 600; }
+.wide img { width: 100%; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header class="brand"><img src="../assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg" alt="Omics-OS logo"><span class="word">Omics-OS</span><span class="meta">Design templates · review set</span></header>
+  <h1>Templates for review</h1>
+  <p class="lead">One example of each kind of output, built from the design repository with its own template and
+    nothing else. All data is invented. Each document is shown as it builds, at its own page size.</p>
+
+  <h2>In this set</h2>
+  <table>
+    <thead><tr><th>Part, in the order of this PDF</th><th>Template</th><th>Built with</th></tr></thead>
+    <tbody>
+      <tr><td>Run report</td><td><code>templates/report/</code></td><td><code>./build.sh example.md</code></td></tr>
+      <tr><td>Technical notes</td><td><code>templates/report/</code></td><td><code>./build.sh example-notes.md</code></td></tr>
+      <tr><td>White paper</td><td><code>templates/latex/</code></td><td><code>latexmk -xelatex example.tex</code></td></tr>
+      <tr><td>Slides</td><td><code>templates/slidev/</code></td><td><code>npx slidev build example.md</code></td></tr>
+      <tr><td>Figure examples</td><td><code>docs/figures/</code></td><td><code>uv run docs/figures/render.py</code></td></tr>
+      <tr><td>Diagram</td><td><code>templates/diagrams/</code></td><td>by hand, from <code>example.svg</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>What to look at</h2>
+  <ol>
+    <li>Does each document read as one family: the same header, type, hairlines and grey, with red only for the one key
+      result?</li>
+    <li>The report: is page 1 the finding with two figures, and page 2 the KPI matrix, in the order you would send to a
+      customer?</li>
+    <li>The white paper: margins, title size and the single figure and table.</li>
+    <li>The slides: cover, content and section slides on the 16:9 canvas the Cloud deck shares.</li>
+    <li>Figures and the diagram: colour order, scales, and whether red and green are ever the only difference.</li>
+  </ol>
+  <p style="margin-top: 10pt;">Approve the set, or list the changes. Each change is made and this set is built again
+    before the step closes.</p>
+
+  <footer><span>Omics-OS · Design templates · Example data, invented for this review</span></footer>
+</section>
+
+<section class="page">
+  <header class="brand"><img src="../assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg" alt="Omics-OS logo"><span class="word">Omics-OS</span><span class="meta">Design templates · figures</span></header>
+  <h1>Figure examples</h1>
+  <p class="lead">Rendered from <code>tokens/omics.plotly.json</code> and <code>tokens/omics.mplstyle</code> with
+    simulated data, shown at 140 mm wide. The guide is <code>docs/figures.md</code>.</p>
+  <div class="stack">
+    <figure><img src="../docs/figures/categories.svg" alt="Six clusters, each with its own colour, marker and label"><figcaption><b>Figure 1.</b> Categories in the fixed order, each with its own marker and a centroid label.</figcaption></figure>
+    <figure><img src="../docs/figures/volcano.svg" alt="Volcano plot"><figcaption><b>Figure 2.</b> Volcano plot: thresholds dashed, the key result red and labelled; position separates down from up.</figcaption></figure>
+  </div>
+  <footer><span>Omics-OS · Design templates · Example data, invented for this review</span></footer>
+</section>
+
+<section class="page">
+  <header class="brand"><img src="../assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg" alt="Omics-OS logo"><span class="word">Omics-OS</span><span class="meta">Design templates · figures</span></header>
+  <div class="stack">
+    <figure><img src="../docs/figures/diverging.svg" alt="Correlation heatmap"><figcaption><b>Figure 3.</b> Diverging scale, green to white to magenta, midpoint 0, both ends named.</figcaption></figure>
+    <figure><img src="../docs/figures/expression.svg" alt="Expression on an embedding"><figcaption><b>Figure 4.</b> Expression scale: zero is grey, the highest values are drawn last.</figcaption></figure>
+  </div>
+  <footer><span>Omics-OS · Design templates · Example data, invented for this review</span></footer>
+</section>
+
+<section class="page">
+  <header class="brand"><img src="../assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg" alt="Omics-OS logo"><span class="word">Omics-OS</span><span class="meta">Design templates · figures and diagram</span></header>
+  <div class="stack">
+    <figure><img src="../docs/figures/lines.svg" alt="Two labelled lines"><figcaption><b>Figure 5.</b> matplotlib with the Omics-OS style: Graphite then red, different markers and line styles, direct labels.</figcaption></figure>
+  </div>
+  <h2>Diagram</h2>
+  <p>Groups on borderless panels, white nodes with a hairline, grey arrows, and one red node with its path. The guide
+    is <code>docs/diagrams.md</code>.</p>
+  <figure class="wide" style="margin-top: 10pt;"><img src="../templates/diagrams/example.svg" alt="From samples to delivered documents"><figcaption><b>Figure 6.</b> Samples go through an analysis run to two documents and one optional step. The red node and path mark the one thing the diagram is about.</figcaption></figure>
+  <footer><span>Omics-OS · Design templates · Example data, invented for this review</span></footer>
+</section>
+
+</body>
+</html>

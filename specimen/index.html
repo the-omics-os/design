@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omics-OS design: specimen sheet</title>
+<link rel="stylesheet" href="../tokens/omics.css">
+<style>
+@font-face { font-family: Manrope; src: url("../assets/fonts/Manrope%5Bwght%5D.ttf") format("truetype"); font-weight: 200 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/JetBrainsMono%5Bwght%5D.ttf") format("truetype"); font-weight: 100 800; }
+@page { size: 297mm 210mm; margin: 0; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--omics-font-sans);
+  font-size: var(--omics-type-body-md-size);
+  line-height: var(--omics-type-body-md-leading);
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+::selection { background: color-mix(in srgb, var(--primary) 18%, transparent); }
+
+/* Type roles, straight from the tokens */
+.t-display, .t-headline-lg, .t-headline-md, .t-headline-sm, .t-body-lg, .t-body-md, .t-body-sm,
+.t-label-md, .t-label-sm, .t-numeric, .t-code-md, .t-code-sm { margin: 0; }
+.t-display     { font: var(--omics-type-display-weight) var(--omics-type-display-size)/var(--omics-type-display-leading) var(--omics-type-display-family); letter-spacing: var(--omics-type-display-tracking); }
+.t-headline-lg { font: var(--omics-type-headline-lg-weight) var(--omics-type-headline-lg-size)/var(--omics-type-headline-lg-leading) var(--omics-type-headline-lg-family); letter-spacing: var(--omics-type-headline-lg-tracking); }
+.t-headline-md { font: var(--omics-type-headline-md-weight) var(--omics-type-headline-md-size)/var(--omics-type-headline-md-leading) var(--omics-type-headline-md-family); letter-spacing: var(--omics-type-headline-md-tracking); }
+.t-headline-sm { font: var(--omics-type-headline-sm-weight) var(--omics-type-headline-sm-size)/var(--omics-type-headline-sm-leading) var(--omics-type-headline-sm-family); letter-spacing: var(--omics-type-headline-sm-tracking); }
+.t-body-lg     { font: var(--omics-type-body-lg-weight) var(--omics-type-body-lg-size)/var(--omics-type-body-lg-leading) var(--omics-type-body-lg-family); }
+.t-body-md     { font: var(--omics-type-body-md-weight) var(--omics-type-body-md-size)/var(--omics-type-body-md-leading) var(--omics-type-body-md-family); }
+.t-body-sm     { font: var(--omics-type-body-sm-weight) var(--omics-type-body-sm-size)/var(--omics-type-body-sm-leading) var(--omics-type-body-sm-family); }
+.t-label-md    { font: var(--omics-type-label-md-weight) var(--omics-type-label-md-size)/var(--omics-type-label-md-leading) var(--omics-type-label-md-family); }
+.t-label-sm    { font: var(--omics-type-label-sm-weight) var(--omics-type-label-sm-size)/var(--omics-type-label-sm-leading) var(--omics-type-label-sm-family); }
+.t-numeric     { font: var(--omics-type-numeric-weight) var(--omics-type-numeric-size)/var(--omics-type-numeric-leading) var(--omics-type-numeric-family); font-feature-settings: var(--omics-type-numeric-features); }
+.t-code-md     { font: var(--omics-type-code-md-weight) var(--omics-type-code-md-size)/var(--omics-type-code-md-leading) var(--omics-type-code-md-family); font-feature-settings: var(--omics-type-code-md-features); }
+.t-code-sm     { font: var(--omics-type-code-sm-weight) var(--omics-type-code-sm-size)/var(--omics-type-code-sm-leading) var(--omics-type-code-sm-family); font-feature-settings: var(--omics-type-code-sm-features); }
+.muted { color: var(--muted-foreground); }
+.tnum { font-feature-settings: "tnum" 1; }
+
+/* Page frame */
+.page {
+  width: 297mm; height: 210mm; padding: 13mm 15mm 11mm; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; break-after: page; background: var(--background); color: var(--foreground);
+}
+.page:last-child { break-after: auto; }
+.page > header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--omics-space-6); }
+.page > footer {
+  position: absolute; left: 15mm; right: 15mm; bottom: 7mm; display: flex; justify-content: space-between;
+  color: var(--muted-foreground);
+}
+.section { border-top: 1px solid var(--border); padding-top: var(--omics-space-3); }
+.section + .section { margin-top: var(--omics-space-6); }
+.section > h3 { margin: 0 0 var(--omics-space-3); }
+.row { display: flex; gap: var(--omics-space-4); }
+.grow { flex: 1; min-width: 0; }
+
+/* Swatches */
+.swatches { display: grid; gap: var(--omics-space-3); }
+.swatch .chip { height: 76px; border-radius: var(--radius-document); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent); }
+.swatch .name { margin-top: var(--omics-space-2); }
+.swatch .meta { display: flex; justify-content: space-between; gap: var(--omics-space-2); color: var(--muted-foreground); }
+.swatch .use { color: var(--muted-foreground); }
+.ramp { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0; border-radius: var(--radius-document); overflow: hidden; }
+.ramp .step { height: 104px; padding: var(--omics-space-2); display: flex; flex-direction: column; justify-content: space-between; }
+.scale { display: grid; grid-template-columns: repeat(7, 1fr); height: 28px; border-radius: var(--radius-document); overflow: hidden; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent); }
+.scale-labels { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 4px; color: var(--muted-foreground); }
+
+/* Components */
+.split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; margin: 0 -15mm -11mm; }
+.split > .side { padding: var(--omics-space-6) 15mm 16mm; background: var(--background); color: var(--foreground); display: grid; gap: 20px; align-content: start; }
+.split > .side.light { padding-right: 10mm; }
+.split > .side.dark { padding-left: 10mm; }
+.split .side > h3 { margin: 0; color: var(--muted-foreground); }
+.demo-label { color: var(--muted-foreground); margin-bottom: var(--omics-space-2); }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--radius-control);
+  font: var(--omics-type-label-md-weight) var(--omics-type-label-md-size)/1 var(--omics-font-sans); border: 1px solid transparent; cursor: pointer;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary.is-hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--background); color: var(--foreground); border-color: var(--border); }
+.btn-secondary.is-hover { background: var(--muted); }
+.btn-ghost { background: transparent; color: var(--muted-foreground); height: 32px; padding: 0 10px; }
+.btn-ghost.is-hover { background: var(--muted); color: var(--foreground); }
+.btn.is-disabled { opacity: 0.45; }
+.btn.is-focus, .input.is-focus { outline: 1px solid var(--ring); outline-offset: 1px; }
+.btn-row { display: flex; gap: var(--omics-space-2); align-items: center; flex-wrap: wrap; }
+.field { display: grid; gap: 6px; }
+.input {
+  height: 36px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--input); background: var(--background);
+  color: var(--foreground); display: flex; align-items: center;
+}
+.dark .input { background: var(--card); }
+.input.is-error { border-color: var(--destructive); }
+.error-text { color: var(--destructive); display: flex; gap: 6px; align-items: center; }
+.error-text svg { width: 14px; height: 14px; }
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: var(--radius-document); background: var(--muted); color: var(--secondary-foreground); }
+.badge-primary { background: var(--omics-red-50); color: var(--omics-red-600); }
+.dark .badge-primary { background: var(--omics-red-900); color: var(--omics-red-300); }
+.card { border: 1px solid var(--border); border-radius: var(--radius-surface); padding: var(--omics-space-4) var(--omics-space-4); background: var(--card); }
+.card .top { display: flex; justify-content: space-between; align-items: center; }
+.domain { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); }
+.domain i { width: 8px; height: 8px; border-radius: 9999px; background: var(--omics-single-cell); display: inline-block; }
+.stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: var(--omics-space-6); margin-top: var(--omics-space-3); }
+.stats div span { display: block; color: var(--muted-foreground); }
+.floating { background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-floating); }
+.menu { width: 208px; border-radius: var(--radius-surface); padding: 4px; }
+.menu .item { display: flex; justify-content: space-between; align-items: center; height: 30px; padding: 0 8px; border-radius: 6px; }
+.menu .item.is-hover { background: var(--muted); }
+.menu .item kbd { font: inherit; color: var(--muted-foreground); font-feature-settings: "tnum" 1; }
+.menu .sep { height: 1px; background: var(--border); margin: 4px -4px; }
+.menu .danger { color: var(--destructive); }
+.tooltip { display: inline-block; padding: 5px 8px; border-radius: var(--radius-document); background: var(--omics-ink); color: var(--omics-dark-foreground); }
+.dark .tooltip { background: var(--omics-dark-foreground); color: var(--omics-ink); }
+.dialog { border-radius: var(--radius-xl); padding: var(--omics-space-6); width: 100%; max-width: 380px; }
+.dialog p { margin: var(--omics-space-2) 0 var(--omics-space-6); color: var(--muted-foreground); }
+.dialog .actions { display: flex; justify-content: flex-end; gap: var(--omics-space-2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--omics-space-6); align-items: start; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); }
+.steps .tab { padding: 0 0 10px; color: var(--muted-foreground); position: relative; display: flex; gap: 8px; align-items: baseline; }
+.steps .tab b { font-weight: 500; font-feature-settings: "tnum" 1; }
+.steps .tab.is-active { color: var(--foreground); }
+.steps .tab.is-active b { color: var(--destructive); }
+.steps .tab.is-active::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 62%; background: var(--primary); }
+.dark .steps .tab.is-active b { color: var(--omics-dark-primary-text); }
+
+.tool { border-radius: var(--radius-document); }
+.tool .head { display: flex; align-items: center; gap: 8px; padding: 6px 0; color: var(--muted-foreground); }
+.tool .head svg { width: 16px; height: 16px; flex: none; }
+.tool .head strong { color: var(--foreground); font-weight: 600; }
+.tool .head .dur { margin-left: auto; }
+.tool .head .chev { transition: transform var(--motion-duration-swap) var(--motion-ease-swap); }
+.tool.is-open .head .chev { transform: rotate(180deg); }
+.tool .head .fail { color: var(--destructive); }
+.tool .body { margin: 2px 0 4px 24px; display: grid; gap: 6px; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.code { background: var(--omics-paper); border-radius: var(--radius-document); padding: 10px 0; overflow: hidden; }
+.dark .code { background: var(--card); }
+.code .ln { display: block; padding: 0 16px; white-space: pre; }
+.code .ln.hl { background: color-mix(in srgb, var(--primary) 10%, transparent); box-shadow: inset 2px 0 0 var(--primary); }
+.code .c { color: var(--muted-foreground); }
+.code .k { color: var(--destructive); }
+.dark .code .k { color: var(--omics-dark-primary-text); }
+
+.empty { display: grid; gap: 14px; justify-items: center; text-align: center; max-width: 448px; margin: 0 auto; width: 100%; }
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.chip-s { border: 1px solid var(--border); border-radius: var(--radius-control); padding: 7px 12px; text-align: left; background: var(--background); }
+.chip-s span { display: block; color: var(--muted-foreground); }
+.composer { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-thread); padding: 10px 10px 10px 16px; display: flex; align-items: center; justify-content: space-between; background: var(--background); }
+.dark .composer, .dark .chip-s { background: var(--card); }
+.composer .send { width: 32px; height: 32px; padding: 0; justify-content: center; }
+
+/* Shapes, spacing, depth */
+.radii { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--omics-space-4); align-items: end; }
+.radii .box { height: 72px; background: var(--omics-paper); border: 1px solid var(--border); }
+.spacing { display: grid; gap: 2px; }
+.spacing .bar-row { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 12px; }
+.spacing .bar { height: 8px; background: var(--omics-red-500); border-radius: 2px; }
+.alpha { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--omics-space-3); }
+.alpha .tile { height: 48px; border-radius: var(--radius-document); }
+.depth { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--omics-space-6); }
+.depth .demo { height: 96px; position: relative; }
+table.spec { border-collapse: collapse; width: 100%; }
+table.spec td, table.spec th { text-align: left; padding: 4px 12px 4px 0; border-top: 1px solid var(--border); vertical-align: baseline; }
+table.spec th { font-weight: 500; color: var(--muted-foreground); border-top: none; }
+
+/* Type page */
+.type-row { display: grid; grid-template-columns: 150px 1fr 230px; gap: var(--omics-space-4); align-items: baseline; padding: 9px 0; border-top: 1px solid var(--border); }
+.type-row .spec { color: var(--muted-foreground); text-align: right; }
+
+/* Figures */
+.figs { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--omics-space-8); }
+figure { margin: 0; }
+figcaption { margin-top: var(--omics-space-2); max-width: 64ch; }
+figcaption b { font-weight: 600; }
+svg text { font-family: var(--omics-font-sans); }
+
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page">
+  <div style="flex:1; display:grid; grid-template-columns: 1.3fr 1fr; align-items:center; gap: 24px;">
+    <div>
+      <h1 class="t-display">Omics-OS design</h1>
+      <p class="t-body-lg muted" style="margin: 20px 0 0; max-width: 46ch;">The palette, type, shapes and components that every <span style="white-space:nowrap">Omics-OS</span> output uses: product, reports, white papers, slides, figures, diagrams, website and video.</p>
+      <div class="section" style="margin-top: 56px; max-width: 520px;">
+        <div class="row t-body-sm" style="gap: 32px;">
+          <div class="grow"><div class="t-label-md">Colour</div><div class="muted">White page, pure greys, one red. Data colours only in data.</div></div>
+          <div class="grow"><div class="t-label-md">Structure</div><div class="muted">Hairlines and air, not boxes. Shadows only on floating surfaces.</div></div>
+          <div class="grow"><div class="t-label-md">Type</div><div class="muted">Manrope for reading, JetBrains Mono for what you type.</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:center;"><img src="../assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg" alt="Omics-OS logo" style="width: 380px; height: 380px;"></div>
+  </div>
+  <footer class="t-label-sm"><span>Specimen sheet · design 0.1 · November 2026</span><span class="tnum" data-page></span></footer>
+</section>
+
+<!-- 2. Neutrals and red -->
+<section class="page">
+  <header><h2 class="t-headline-md">Neutrals and red</h2><span class="t-body-sm muted">Contrast ratios are against white</span></header>
+  <div class="section"><h3 class="t-label-md">Whites carry the page and its surfaces</h3>
+    <div class="swatches" style="grid-template-columns: repeat(6, 1fr);" data-swatches="white:Page,snow:Surface,paper:Panel,mist:Muted fill,haze:Hover and grid,line:Hairline"></div>
+  </div>
+  <div class="section"><h3 class="t-label-md">Greys carry text and icons</h3>
+    <div class="swatches" style="grid-template-columns: repeat(6, 1fr);" data-swatches="silver:Input border,ash:Large text and icons,grey:Secondary text,graphite:First data series,char:Strong text,ink:Body text"></div>
+  </div>
+  <div class="section"><h3 class="t-label-md">One red carries meaning: the action, the selection, an error, the key result</h3>
+    <div class="ramp" data-ramp="red-50,red-100,red-200,red-300,red-400,red-500,red-600,red-700,red-800,red-900"></div>
+    <div class="row t-body-sm muted" style="margin-top: 8px; gap: 32px;">
+      <span><span class="t-label-md" style="color: var(--foreground);">red-500</span> fills buttons and marks</span>
+      <span><span class="t-label-md" style="color: var(--foreground);">red-600</span> is the red for small text</span>
+      <span>Every grey is a pure neutral, with no warm or cool tint</span>
+    </div>
+  </div>
+  <footer class="t-label-sm"><span>Omics-OS design 0.1</span><span class="tnum" data-page></span></footer>
+</section>
+
+<!-- 3. Dark set, data colours, figure scales -->
+<section class="page">
+  <header><h2 class="t-headline-md">Dark theme and data colours</h2><span class="t-body-sm muted">Data colours appear in figures and domain markers, never in interface chrome</span></header>
+  <div class="section"><h3 class="t-label-md">Dark theme</h3>
+    <div class="dark" style="background: var(--background); color: var(--foreground); border-radius: var(--radius-document); padding: 16px;">
+      <div class="swatches" style="grid-template-columns: repeat(7, 1fr);" data-swatches="dark-background:Page,dark-surface:Surface,dark-raised:Raised,dark-border:Hairline,dark-muted-foreground:Secondary text,dark-foreground:Text,dark-primary-text:Red text" data-against="dark-background"></div>
+    </div>
+  </div>
+  <div class="row" style="gap: 32px; margin-top: 24px;">
+    <div class="section grow" style="margin-top:0"><h3 class="t-label-md">Domains: fill, text, tint</h3>
+      <div class="swatches" style="grid-template-columns: repeat(3, 1fr); row-gap: 10px;" data-swatches="genomics:Genomics,genomics-text:Text,genomics-tint:Tint,proteomics:Proteomics,proteomics-text:Text,proteomics-tint:Tint,single-cell:Single-cell,single-cell-text:Text,single-cell-tint:Tint" data-compact></div>
+      <p class="t-body-sm muted" style="margin: 10px 0 0;">Metabolomics has no colour yet; use Graphite. Other data is Graphite, and no-call is Line grey.</p>
+    </div>
+    <div class="section grow" style="margin-top:0"><h3 class="t-label-md">Figure scales, 7 even stops</h3>
+      <div class="t-body-sm" style="margin-bottom: 4px;">Sequential</div><div class="scale" data-scale="seq"></div>
+      <div class="t-body-sm" style="margin: 12px 0 4px;">Expression, zero is “not expressed”</div><div class="scale" data-scale="seq-expr"></div>
+      <div class="t-body-sm" style="margin: 12px 0 4px;">Diverging, white at the midpoint</div><div class="scale" data-scale="div"></div>
+      <div class="scale-labels t-label-sm tnum"><span>−max</span><span></span><span></span><span style="text-align:center">0</span><span></span><span></span><span style="text-align:right">+max</span></div>
+      <div class="t-body-sm" style="margin: 14px 0 6px;">Category order: 8, then 6 more; above 14, label each cluster</div>
+      <div data-cats style="display:grid; grid-template-columns: repeat(14, 1fr); gap: 4px;"></div>
+    </div>
+  </div>
+  <p class="t-body-sm muted" style="margin: 16px 0 0;">Red and green are never the only difference between two series: pair them with shape, position or a label. Retired values are listed in DESIGN.md and are not shown here.</p>
+  <footer class="t-label-sm"><span>Omics-OS design 0.1</span><span class="tnum" data-page></span></footer>
+</section>
+
+<!-- 4. Type -->
+<section class="page">
+  <header><h2 class="t-headline-md">Type</h2><span class="t-body-sm muted">Manrope for everything a person reads; JetBrains Mono only for what the reader types</span></header>
+  <div data-type-rows>
+    <div class="type-row" data-role="display"><p class="t-display">Harmonized data</p></div>
+    <div class="type-row" data-role="headline-lg"><p class="t-headline-lg">How a run is recorded</p></div>
+    <div class="type-row" data-role="headline-md"><p class="t-headline-md">Datasets in this package</p></div>
+    <div class="type-row" data-role="headline-sm"><p class="t-headline-sm">Quality control</p></div>
+    <div class="type-row" data-role="body-lg"><p class="t-body-lg" style="max-width: 60ch;">Each package lists its sources, the steps that changed the data, and the person who approved it.</p></div>
+    <div class="type-row" data-role="body-md"><p class="t-body-md" style="max-width: 72ch;">Cells with fewer than 200 detected genes were removed, which left 48,213 cells from 12 samples. Doublets were scored per sample and removed above the expected rate.</p></div>
+    <div class="type-row" data-role="body-sm"><p class="t-body-sm muted">Updated 26 November 2026 by Omni</p></div>
+    <div class="type-row" data-role="label-md"><p class="t-label-md">Workspace name</p></div>
+    <div class="type-row" data-role="label-sm"><p class="t-label-sm">Last run 4 min ago</p></div>
+    <div class="type-row" data-role="numeric"><p class="t-numeric">48,213 &nbsp; 1,204.50 &nbsp; 0.0031 &nbsp; 11,111</p></div>
+    <div class="type-row" data-role="code-md"><p class="t-code-md">uv pip install lobster-ai</p></div>
+  </div>
+  <footer class="t-label-sm"><span>Omics-OS design 0.1</span><span class="tnum" data-page></span></footer>
+</section>
+
+<!-- 5. Shapes, spacing, depth, motion -->
+<section class="page">
+  <header><h2 class="t-headline-md">Shapes, spacing and depth</h2><span class="t-body-sm muted">Buttons are 8px rectangles, never pills</span></header>
+  <div class="section"><h3 class="t-label-md">Corner radius</h3>
+    <div class="radii" data-radii="none:Page,document:Printed matter,control:Control,surface:Surface,xl:Dialog,thread:Composer,full:Capsule"></div>
+  </div>
+  <div class="row" style="gap: 32px; margin-top: 24px; flex: 1;">
+    <div class="section grow" style="margin-top:0"><h3 class="t-label-md">Spacing, 4px base</h3>
+      <div class="spacing" data-spacing="1,2,3,4,6,8,10,12,16,20"></div>
+      <div class="section" style="margin-top: 24px;"><h3 class="t-label-md">Motion explains a change, and stops under reduced motion</h3>
+        <table class="spec t-body-sm" data-motion></table>
+      </div>
+    </div>
+    <div class="grow" style="display:grid; gap: 24px; align-content: start;">
+      <div class="section"><h3 class="t-label-md">Depth: a hairline, a panel, a floating surface</h3>
+        <div class="depth">
+          <div class="demo"><div style="border-top: 1px solid var(--border); padding-top: 10px;" class="t-body-sm">Section<br><span class="muted">1px hairline, then air</span></div></div>
+          <div class="demo"><div style="background: var(--omics-paper); border-radius: var(--radius-document); padding: 12px; height: 100%;" class="t-body-sm">Panel<br><span class="muted">Paper, no border</span></div></div>
+          <div class="demo"><div class="floating t-body-sm" style="border-radius: var(--radius-surface); padding: 12px; height: 100%;">Floating<br><span class="muted">The only shadow</span></div></div>
+        </div>
+      </div>
+      <div class="section"><h3 class="t-label-md">Fills and borders: the text colour at fixed steps</h3>
+        <div class="alpha" data-alpha="0.025,0.04,0.06,0.1,0.15,0.2"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="t-label-sm"><span>Omics-OS design 0.1</span><span class="tnum" data-page></span></footer>
+</section>
+
+<!-- 6. Controls, light and dark -->
+<section class="page" data-components="controls">
+  <header><h2 class="t-headline-md">Controls</h2><span class="t-body-sm muted">Light on the left, dark on the right: the same components and tokens</span></header>
+  <div class="split"><div class="side light"></div><div class="side dark"></div></div>
+  <footer class="t-label-sm"><span>Omics-OS design 0.1</span><span class="tnum" data-page></span></footer>
+</section>
+
+<!-- 7. Agent components, light and dark -->
+<section class="page" data-components="agent">
+  <header><h2 class="t-headline-md">Agent and content components</h2><span class="t-body-sm muted">Light on the left, dark on the right</span></header>
+  <div class="split"><div class="side light"></div><div class="side dark"></div></div>
+  <footer class="t-label-sm"><span>Omics-OS design 0.1</span><span class="tnum" data-page></span></footer>
+</section>
+
+<!-- 8. Figures -->
+<section class="page">
+  <header><h2 class="t-headline-md">Figures</h2><span class="t-body-sm muted">Simulated data. Graphite first, red for the key result</span></header>
+  <div class="figs">
+    <figure><svg id="volcano" width="100%" viewBox="0 0 560 470"></svg>
+      <figcaption class="t-body-sm"><b>Figure 1.</b> Volcano plot of 600 simulated genes. Genes past both thresholds (|log2 fold change| &gt; 1, adjusted p &lt; 0.01) are green when lower and magenta when higher; the key result is red. Position separates the two groups as well as colour.</figcaption>
+    </figure>
+    <div style="display:grid; gap: 20px; align-content: start;">
+      <figure><svg id="heatmap" width="100%" viewBox="0 0 470 250"></svg>
+        <figcaption class="t-body-sm"><b>Figure 2.</b> Expression z-scores for 10 simulated genes in 4 control and 4 treated samples, on the diverging scale with 0 at white and a symmetric range.</figcaption>
+      </figure>
+      <figure><svg id="lines" width="100%" viewBox="0 0 470 210"></svg>
+        <figcaption class="t-body-sm"><b>Figure 3.</b> Five simulated series in the category order. Each series has its own marker, and lines are labelled directly instead of with a legend.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <footer class="t-label-sm"><span>Omics-OS design 0.1</span><span class="tnum" data-page></span></footer>
+</section>
+
+<template id="tpl-controls">
+  <div>
+    <div class="demo-label t-label-sm">Buttons: default, hover, focus, disabled</div>
+    <div class="btn-row">
+      <button class="btn btn-primary">Run analysis</button>
+      <button class="btn btn-primary is-hover">Run analysis</button>
+      <button class="btn btn-secondary is-focus">Export</button>
+      <button class="btn btn-secondary is-disabled">Export</button>
+      <button class="btn btn-ghost is-hover">Cancel</button>
+    </div>
+  </div>
+  <div class="two">
+    <div class="field"><label class="t-label-md">Workspace name</label><div class="input t-body-md is-focus">Fibrosis atlas</div></div>
+    <div class="field"><label class="t-label-md">Package name</label><div class="input t-body-md is-error">Liver QC</div>
+      <div class="error-text t-body-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>This name is already used in this organization.</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="top"><span class="t-code-sm muted">DS-0142</span><span class="badge t-label-sm">Draft</span></div>
+      <div class="t-headline-sm" style="margin-top: 8px; font-size: 17px;">Liver single-cell atlas</div>
+      <div class="domain t-label-sm" style="margin-top: 4px;"><i></i>Single-cell RNA-seq</div>
+      <div class="stats t-numeric"><div>48,213<span class="t-label-sm">cells</span></div><div>12<span class="t-label-sm">samples</span></div><div>3<span class="t-label-sm">runs</span></div></div>
+    </div>
+    <div style="display:grid; justify-items: start;">
+      <div class="floating menu t-body-sm">
+        <div class="item">Open<kbd>⏎</kbd></div>
+        <div class="item is-hover">Rename<kbd>F2</kbd></div>
+        <div class="item">Duplicate<kbd>⌘D</kbd></div>
+        <div class="sep"></div>
+        <div class="item danger">Delete run</div>
+      </div>
+    </div>
+  </div>
+  <div class="two" style="grid-template-columns: 2fr 1fr;">
+    <div class="floating dialog">
+      <div class="t-headline-sm">Delete run 12?</div>
+      <p class="t-body-sm">The run and its 3 figures leave this workspace. Packages that cite the run keep their own copy.</p>
+      <div class="actions"><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Delete run</button></div>
+    </div>
+    <div style="display:grid; gap: 12px; justify-items: start;">
+      <div><div class="demo-label t-label-sm">Tooltip</div><span class="tooltip t-label-sm">Copy command</span></div>
+      <div><div class="demo-label t-label-sm">Badges</div><div class="row" style="gap: 8px;"><span class="badge t-label-sm">Draft</span><span class="badge badge-primary t-label-sm">Needs review</span></div></div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-agent">
+  <div>
+    <div class="demo-label t-label-sm">Step tabs: the active number is red, and the line fills while it runs</div>
+    <div class="steps t-label-md"><div class="tab"><b>01</b>Find data</div><div class="tab is-active"><b>02</b>Harmonize</div><div class="tab"><b>03</b>Package</div></div>
+  </div>
+  <div>
+    <div class="demo-label t-label-sm">Tool steps: running, done and open, failed</div>
+    <div class="tool t-body-sm"><div class="head"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Using tool: <strong>search_geo</strong></span></div></div>
+    <div class="tool is-open t-body-sm"><div class="head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Used tool: <strong>run_qc</strong></span><span class="dur t-label-sm tnum">2.4 s</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <div class="body"><div class="code t-code-sm"><span class="ln">min_genes=200, max_mito=0.15</span><span class="ln"><span class="c"># 48,213 of 52,960 cells kept</span></span></div></div>
+    </div>
+    <div class="tool t-body-sm"><div class="head"><svg class="fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Used tool: <strong>export_package</strong> <span class="fail">Failed</span></span><span class="dur t-label-sm tnum">0.8 s</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div>
+  </div>
+  <div class="empty">
+    <div class="t-headline-sm">Which data should Omni open first?</div>
+    <div class="chips t-body-sm">
+      <div class="chip-s">Summarize the QC report<span>run 12</span></div>
+      <div class="chip-s">Compare two runs<span>12 and 14</span></div>
+      <div class="chip-s">Find GEO datasets<span>liver fibrosis</span></div>
+      <div class="chip-s">Plot a volcano<span>treated vs control</span></div>
+    </div>
+    <div class="composer t-body-md"><span class="muted">Ask Omni about this workspace</span><button class="btn btn-primary send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button></div>
+  </div>
+  <div class="code t-code-md"><span class="ln"><span class="c"># install the engine and start a session</span></span><span class="ln">uv pip install lobster-ai</span><span class="ln hl"><span class="k">lobster</span> query "QC for run 12"</span></div>
+</template>
+
+<script>
+const root = getComputedStyle(document.documentElement);
+const v = (name, el = document.documentElement) => getComputedStyle(el).getPropertyValue(name).trim();
+const hex = (name) => v(`--omics-${name}`).toUpperCase();
+
+function rgb(h) { h = h.replace("#", ""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); }
+function lum(h) { return rgb(h).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0); }
+function contrast(a, b) { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
+function mix(a, b, t) { const A = rgb(a), B = rgb(b); return "#" + A.map((c, i) => Math.round((c + (B[i] - c) * t) * 255).toString(16).padStart(2, "0")).join(""); }
+function scaleAt(stops, t) { t = Math.min(1, Math.max(0, t)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)); return mix(stops[i], stops[i + 1], t * n - i); }
+const list = (prefix, n) => Array.from({ length: n }, (_, i) => hex(`${prefix}-${i + 1}`));
+
+// Swatches
+document.querySelectorAll("[data-swatches]").forEach((box) => {
+  const against = hex(box.dataset.against || "white");
+  box.innerHTML = box.dataset.swatches.split(",").map((pair) => {
+    const [name, use] = pair.split(":");
+    const h = hex(name);
+    const cr = contrast(h, against).toFixed(1);
+    return `<div class="swatch"><div class="chip" style="background: var(--omics-${name});${"compact" in box.dataset ? " height: 34px;" : ""}"></div>
+      <div class="name t-label-md">${use}</div>
+      <div class="meta t-label-sm"><span class="t-code-sm">${h}</span><span class="tnum">${cr}:1</span></div>
+      ${"compact" in box.dataset ? "" : `<div class="use t-label-sm">${name}</div>`}</div>`;
+  }).join("");
+});
+document.querySelectorAll("[data-ramp]").forEach((box) => {
+  box.innerHTML = box.dataset.ramp.split(",").map((name) => {
+    const h = hex(name), onWhite = contrast(h, "#FFFFFF"), fg = onWhite >= 4.5 ? "#FFFFFF" : hex("ink");
+    return `<div class="step" style="background: var(--omics-${name}); color: ${fg};"><span class="t-label-sm">${name.replace("red-", "")}</span>
+      <span class="t-label-sm"><span class="t-code-sm">${h}</span><br><span class="tnum">${onWhite.toFixed(1)}:1</span></span></div>`;
+  }).join("");
+});
+document.querySelectorAll("[data-scale]").forEach((box) => {
+  box.innerHTML = list(box.dataset.scale, 7).map((h) => `<div style="background:${h}"></div>`).join("");
+});
+document.querySelectorAll("[data-cats]").forEach((box) => {
+  box.innerHTML = list("cat", 14).map((h, i) => {
+    const fg = contrast(h, "#FFFFFF") >= 3 ? "#FFFFFF" : hex("ink");
+    return `<div style="height: 30px; border-radius: 6px; background:${h}; color:${fg}; display:flex; align-items:center; justify-content:center;${i === 8 ? " margin-left: 6px;" : ""}" class="t-label-sm tnum">${i + 1}</div>`;
+  }).join("");
+});
+
+// Type specs
+document.querySelectorAll("[data-role]").forEach((row) => {
+  const r = row.dataset.role, g = (p) => v(`--omics-type-${r}-${p}`);
+  const fam = g("family").includes("mono") ? "JetBrains Mono" : "Manrope";
+  const track = g("tracking") === "normal" ? "" : ` · ${g("tracking").replace("-", "−")}`;
+  row.insertAdjacentHTML("afterbegin", `<div><div class="t-label-md">${r}</div></div>`);
+  row.insertAdjacentHTML("beforeend", `<div class="spec t-label-sm tnum">${fam} ${g("weight")} · ${g("size")} / ${g("leading")}${track}</div>`);
+});
+
+// Shapes, spacing, alpha, motion
+document.querySelectorAll("[data-radii]").forEach((box) => {
+  box.innerHTML = box.dataset.radii.split(",").map((pair) => {
+    const [k, use] = pair.split(":"), r = v(`--radius-${k}`);
+    return `<div><div class="box" style="border-radius: var(--radius-${k});${k === "full" ? " height: 40px;" : ""}"></div>
+      <div class="t-label-md" style="margin-top: 8px;">${use}</div><div class="t-label-sm muted tnum">${k} · ${r === "9999px" ? "capsule" : r}</div></div>`;
+  }).join("");
+});
+document.querySelectorAll("[data-spacing]").forEach((box) => {
+  box.innerHTML = box.dataset.spacing.split(",").map((k) => `<div class="bar-row"><span class="t-label-sm muted tnum">${v(`--omics-space-${k}`)}</span><div><div class="bar" style="width: var(--omics-space-${k});"></div></div></div>`).join("");
+});
+document.querySelectorAll("[data-alpha]").forEach((box) => {
+  box.innerHTML = box.dataset.alpha.split(",").map((a) => `<div><div class="tile" style="background: color-mix(in srgb, var(--foreground) ${a * 100}%, transparent);"></div><div class="t-label-sm muted tnum" style="margin-top: 6px;">${+(a * 100).toFixed(1)}%</div></div>`).join("");
+});
+document.querySelectorAll("[data-motion]").forEach((t) => {
+  const rows = [["Press, scale to 0.96", "press", "press"], ["Icon swap, chevron", "swap", "swap"], ["Collapse and expand", "collapse", "collapse"], ["Fold", "fold", "fold"], ["Rise, 8px and fade", "rise", null], ["Code lines, 30ms stagger", "line", null]];
+  t.innerHTML = rows.map(([use, d, e]) => `<tr><td>${use}</td><td class="tnum">${v(`--motion-duration-${d}`)}</td><td class="t-code-sm muted">${e ? v(`--motion-ease-${e}`) : "ease"}</td></tr>`).join("");
+});
+
+// Components: one template, rendered in light and dark
+document.querySelectorAll("[data-components]").forEach((page) => {
+  const tpl = document.getElementById(`tpl-${page.dataset.components}`);
+  page.querySelectorAll(".side").forEach((side) => {
+    side.append(tpl.content.cloneNode(true));
+  });
+});
+
+// Page numbers
+const pages = document.querySelectorAll(".page");
+pages.forEach((p, i) => { const s = p.querySelector("[data-page]"); if (s) s.textContent = `${i + 1} / ${pages.length}`; });
+
+// Figures
+const F = { text: hex("ink"), tick: hex("grey"), grid: hex("haze"), axis: hex("line"), ns: hex("fig-volcano-ns"), down: hex("fig-volcano-down"), up: hex("fig-volcano-up"), key: hex("fig-key-result"), thr: hex("fig-threshold") };
+let seed = 7;
+const rand = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const normal = () => Math.sqrt(-2 * Math.log(rand() || 1e-9)) * Math.cos(2 * Math.PI * rand());
+const el = (tag, attrs, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+
+function axes(svg, { x0, x1, y0, y1, L, T, W, H, xt, yt, xl, yl }) {
+  const X = (x) => L + ((x - x0) / (x1 - x0)) * W, Y = (y) => T + H - ((y - y0) / (y1 - y0)) * H;
+  xt.forEach((t) => { svg.append(el("line", { x1: X(t), x2: X(t), y1: T, y2: T + H, stroke: F.grid })); svg.append(el("text", { x: X(t), y: T + H + 18, "text-anchor": "middle", fill: F.tick, "font-size": 12 }, String(t).replace("-", "−"))); });
+  yt.forEach((t) => { svg.append(el("line", { x1: L, x2: L + W, y1: Y(t), y2: Y(t), stroke: F.grid })); svg.append(el("text", { x: L - 8, y: Y(t) + 4, "text-anchor": "end", fill: F.tick, "font-size": 12 }, t)); });
+  svg.append(el("line", { x1: L, x2: L + W, y1: T + H, y2: T + H, stroke: F.axis }));
+  svg.append(el("line", { x1: L, x2: L, y1: T, y2: T + H, stroke: F.axis }));
+  svg.append(el("text", { x: L + W / 2, y: T + H + 40, "text-anchor": "middle", fill: F.text, "font-size": 14 }, xl));
+  svg.append(el("text", { x: 0, y: 0, transform: `translate(${L - 38} ${T + H / 2}) rotate(-90)`, "text-anchor": "middle", fill: F.text, "font-size": 14 }, yl));
+  return { X, Y };
+}
+
+(function volcano() {
+  const svg = document.getElementById("volcano");
+  // 75% unchanged genes (uniform p), 25% changed genes with larger effects and smaller p.
+  const pts = Array.from({ length: 600 }, () => {
+    if (rand() < 0.75) return [normal() * 0.5, -Math.log10(rand() || 1e-9) * 1.1];
+    const fc = (rand() < 0.45 ? -1 : 1) * (0.8 + Math.abs(normal()) * 0.8);
+    return [Math.max(-3.6, Math.min(3.6, fc)), Math.min(11.4, 1.5 + Math.abs(fc) * 1.5 + Math.abs(normal()) * 1.4)];
+  });
+  const { X, Y } = axes(svg, { x0: -4, x1: 4, y0: 0, y1: 12, L: 56, T: 12, W: 488, H: 400, xt: [-4, -2, 0, 2, 4], yt: [0, 2, 4, 6, 8, 10, 12], xl: "log2 fold change", yl: "−log10 adjusted p" });
+  const cls = ([fc, y]) => (Math.abs(fc) > 1 && y > 2 ? (fc < 0 ? "down" : "up") : "ns");
+  const key = pts.filter((p) => cls(p) === "up").sort((a, b) => b[1] - a[1])[0];
+  for (const group of ["ns", "down", "up"]) for (const p of pts) if (cls(p) === group && p !== key) svg.append(el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 2.6, fill: F[group] }));
+  [[-1, -1, 0, 12], [1, 1, 0, 12], [-4, 4, 2, 2]].forEach(([a, b, c, d]) => svg.append(el("line", { x1: X(a), x2: X(b), y1: Y(c), y2: Y(d), stroke: F.thr, "stroke-dasharray": "4 3", "stroke-width": 1 })));
+  svg.append(el("circle", { cx: X(key[0]), cy: Y(key[1]), r: 5, fill: F.key }));
+  const left = X(key[0]) > 470;
+  svg.append(el("text", { x: X(key[0]) + (left ? -9 : 9), y: Y(key[1]) + 4, "text-anchor": left ? "end" : "start", fill: F.text, "font-size": 13, "font-weight": 600, "font-style": "italic" }, "COL1A1"));
+  const n = (g) => pts.filter((p) => cls(p) === g && p !== key).length;
+  svg.append(el("text", { x: X(-3.9), y: Y(11.3), fill: F.tick, "font-size": 12 }, `${n("down")} lower`));
+  svg.append(el("text", { x: X(3.9), y: Y(11.3), "text-anchor": "end", fill: F.tick, "font-size": 12 }, `${n("up") + 1} higher`));
+})();
+
+(function heatmap() {
+  const svg = document.getElementById("heatmap");
+  const genes = ["COL1A1", "COL3A1", "TIMP1", "ACTA2", "LUM", "ALB", "APOA1", "CYP3A4", "TTR", "HP"];
+  const samples = ["C1", "C2", "C3", "C4", "T1", "T2", "T3", "T4"];
+  const div = list("div", 7), L = 70, T = 8, cw = 38, ch = 20;
+  genes.forEach((g, r) => {
+    svg.append(el("text", { x: L - 8, y: T + r * ch + 14, "text-anchor": "end", fill: F.text, "font-size": 12, "font-style": "italic" }, g));
+    samples.forEach((s, c) => {
+      const up = r < 5 ? 1 : -1, z = Math.max(-2, Math.min(2, (c >= 4 ? up : -up) * (1.1 + 0.4 * normal()) + 0.25 * normal()));
+      svg.append(el("rect", { x: L + c * cw, y: T + r * ch, width: cw - 1, height: ch - 1, fill: scaleAt(div, (z + 2) / 4) }));
+    });
+  });
+  samples.forEach((s, c) => svg.append(el("text", { x: L + c * cw + cw / 2, y: T + genes.length * ch + 16, "text-anchor": "middle", fill: F.tick, "font-size": 12 }, s)));
+  const bx = L + samples.length * cw + 28, bh = genes.length * ch;
+  const grad = el("linearGradient", { id: "divbar", x1: 0, y1: 1, x2: 0, y2: 0 });
+  div.forEach((h, i) => grad.append(el("stop", { offset: i / 6, "stop-color": h })));
+  const defs = el("defs", {}); defs.append(grad); svg.append(defs);
+  svg.append(el("rect", { x: bx, y: T, width: 12, height: bh, fill: "url(#divbar)" }));
+  [[2, T], [0, T + bh / 2], [-2, T + bh]].forEach(([t, y]) => svg.append(el("text", { x: bx + 18, y: y + 4, fill: F.tick, "font-size": 12 }, String(t).replace("-", "−"))));
+  svg.append(el("text", { x: 0, y: 0, transform: `translate(${bx + 46} ${T + bh / 2}) rotate(90)`, "text-anchor": "middle", fill: F.text, "font-size": 13 }, "z-score"));
+})();
+
+(function lines() {
+  const svg = document.getElementById("lines");
+  const cats = list("cat", 5), names = ["Control", "Dose 1", "Dose 2", "Dose 3", "Dose 4"];
+  const { X, Y } = axes(svg, { x0: 0, x1: 24, y0: 0, y1: 100, L: 56, T: 8, W: 330, H: 150, xt: [0, 6, 12, 18, 24], yt: [0, 50, 100], xl: "hours", yl: "viability (%)" });
+  const marker = (k, x, y, c) => {
+    if (k === 0) return el("circle", { cx: x, cy: y, r: 3.6, fill: c });
+    if (k === 1) return el("rect", { x: x - 3.4, y: y - 3.4, width: 6.8, height: 6.8, fill: c });
+    if (k === 2) return el("path", { d: `M${x} ${y - 4.6}L${x + 4.6} ${y}L${x} ${y + 4.6}L${x - 4.6} ${y}Z`, fill: c });
+    if (k === 3) return el("path", { d: `M${x} ${y - 4.4}L${x + 4.6} ${y + 3.6}L${x - 4.6} ${y + 3.6}Z`, fill: c });
+    return el("path", { d: `M${x - 3.6} ${y - 3.6}L${x + 3.6} ${y + 3.6}M${x + 3.6} ${y - 3.6}L${x - 3.6} ${y + 3.6}`, stroke: c, "stroke-width": 2.2 });
+  };
+  const ends = [];
+  cats.forEach((c, k) => {
+    const pts = [0, 4, 8, 12, 16, 20, 24].map((h) => [h, Math.max(4, 96 - h * (0.2 + k * 0.62) - 2 * rand())]);
+    svg.append(el("polyline", { points: pts.map(([x, y]) => `${X(x)},${Y(y)}`).join(" "), fill: "none", stroke: c, "stroke-width": 1.6 }));
+    pts.forEach(([x, y]) => svg.append(marker(k, X(x), Y(y), c)));
+    ends.push([Y(pts[pts.length - 1][1]), k]);
+  });
+  ends.sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 15);
+  ends.forEach(([y, k]) => { svg.append(marker(k, X(24) + 16, y, cats[k])); svg.append(el("text", { x: X(24) + 26, y: y + 4, fill: F.text, "font-size": 12 }, names[k])); });
+})();
+</script>
+</body>
+</html>
