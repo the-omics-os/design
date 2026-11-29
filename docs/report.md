@@ -59,6 +59,21 @@ When one page is asked for, keep page 1 as it is: the finding as the title, the 
 fit, add the key rows of the KPI matrix as a compact table, and point to the full report or the technical notes for
 the rest. Never set type or figures below the sizes on this page to make it fit; cut content instead.
 
+### An offer or a product brief
+
+A brief that tells a customer what they get is told in scenes, not in paragraphs.
+
+1. **Page 1: the whole in one figure.** Our side, the customer's side and what crosses between them, with the paid
+   product as the one red object. Under it the customer's own list of needs with the status of each.
+2. **Then one block per need.** The need in the customer's words in bold, two or three sentences, one figure.
+   `::: scene` keeps a block on one page. `[Live today]{.status .live}` in its heading puts the status mark at the
+   right; the three states are `live`, `progress` and `planned`.
+3. **Last page:** the prices as cards with the paid offer first, data and security as one table with a column per
+   side, and the next step.
+
+The parts, the rules that hold the figures together and the Markdown for a block are in
+[the scene reference of the skill](../skills/omics-os-design/references/scenes.md).
+
 ## Look
 
 - White page, Ink text, Grey for secondary text. Sections are separated by one hairline above the heading and air;
@@ -109,3 +124,5 @@ its default weight 200). Follow `figures.md` for colour roles.
 3. Run `npm run check:claims` and `node scripts/check-palette.mjs templates/report` from the repository root.
 4. Check that no other customer's name, sample name or data appears anywhere, including file names, figure titles and
    the PDF metadata title.
+5. Give each figure three seconds without its caption and say what the reader gets. If you cannot, redraw it: text
+   that fits and claims that pass do not make a figure clear.

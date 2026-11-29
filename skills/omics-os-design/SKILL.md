@@ -1,6 +1,6 @@
 ---
 name: omics-os-design
-description: Make or restyle anything in Omics-OS style - a report, white paper, slide deck, figure, diagram, product UI, video, logo use or copy. Routes to the one guide and the token or template files that output needs.
+description: Make or restyle anything in Omics-OS style - a report, customer brief, white paper, slide deck, figure, diagram, product scene, product UI, video, logo use or copy. Routes to the one guide and the token, template or part files that output needs.
 ---
 
 # Omics-OS design
@@ -12,6 +12,7 @@ the few files that guide uses. Read nothing else.
 
 If the request does not say, ask: a report, a white paper, slides, a figure, a diagram, a product interface, a video,
 copy, or the logo. One output, one row of the table below. A deck with a figure is two rows: slides, then figure.
+A brief that tells a customer what they get is two rows: report, then diagram.
 
 ## 2. Find the design files
 
@@ -35,7 +36,7 @@ Pinned commit: `7a542cdb34eea5189b0872f8670a5e70a1c683c4`
 | White paper (LaTeX) | `docs/white-paper.md` | `templates/latex/`, `tokens/omics.sty` |
 | Slides (Slidev; PowerPoint) | `docs/slides.md` | `templates/slidev/`; for a `.pptx`, `tokens/pptx.json` |
 | Figure, chart or plot | `docs/figures.md` | Plotly: `tokens/omics.plotly.json`; matplotlib: `tokens/omics.mplstyle` |
-| Diagram | `docs/diagrams.md` | `templates/diagrams/example.svg` |
+| Diagram | `docs/diagrams.md` | `templates/diagrams/example.svg`; for a scene (a product or a flow shown to a reader outside the company): `skills/omics-os-design/references/scenes.md`, then `skills/omics-os-design/scripts/scene.py` |
 | Product interface | `docs/ui.md` | `tokens/omics.css`; Tailwind v3: `tokens/tailwind.json` |
 | Video | `docs/video.md` | none |
 | Copy (site, email, docs, deck text) | `docs/voice.md` | none |
@@ -45,6 +46,25 @@ Open a listed file only when the guide tells you to use it. Do not read the othe
 
 `DESIGN.md` holds every value and its reason. It is large: open it only when a value you need is missing from the
 guide, and then read only that section.
+
+## Before you draw or write
+
+These five come from work that passed every check and was still sent back by the person it was for.
+
+- **Lead with what the reader gets from us.** The title, the first figure and its one red object are the paid product
+  or the result. A free or open-source part appears where it runs, never as the headline.
+- **Draw the thing, not a box that names it.** To a reader outside the company a product is its screen with the real
+  labels, their machine is their editor with real file names, a document is a page, a duration is a bar drawn to
+  scale. A named box tells them nothing they can picture. The parts are ready-made: `scene.py`, listed in
+  `skills/omics-os-design/references/scenes.md`.
+- **One grammar per document.** Our side left and the reader's side right, one thing that crosses, one red object,
+  solid for live and dashed for not open yet, numbered steps, the same three status marks. The reader learns it in
+  the first figure and reads the others in seconds.
+- **Figures carry the story, text carries the limits.** Cut each paragraph that repeats a figure. Say what is not
+  open yet in the caption, and draw it dashed.
+- **Judge it as the reader will.** Give each figure three seconds without its caption: what do I get, and what
+  moves? The fit, palette and claim checks cannot answer that. Look at the built page, with the real fonts
+  (`skills/omics-os-design/scripts/preview.sh` for one figure).
 
 ## Rules for every output
 

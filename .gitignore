@@ -11,3 +11,4 @@ node_modules/
 *.synctex.gz
 # Slidev build output
 templates/slidev/dist/
+__pycache__/
