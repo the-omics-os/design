@@ -31,5 +31,3 @@ publish.
    email addresses except info@, support@ and security@omics-os.com.
 8. npm only. Run `npm run lint && npm test && npm run check:tokens && npm run check:claims` before committing.
 9. Code or styles ported from another project keep their notice in `THIRD_PARTY.md`.
-
-`CLAUDE.md` is a copy of this file. Edit `AGENTS.md`, then copy it.
