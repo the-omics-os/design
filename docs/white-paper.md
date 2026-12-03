@@ -70,7 +70,8 @@ characters. The header sits 8 mm above the text, the footer 12 mm below it.
 
 ## Figures
 
-Draw figures at the width they print (5.2 in for the text width) with `tokens/omics.mplstyle`, save them as PDF with
+Draw figures at the width they print (5.2 in for the text width) with `tokens/omics.mplstyle`, or with the paper
+colours of [publications.md](publications.md) when the paper will be read in print or by reviewers, save them as PDF with
 the fonts embedded (`pdf.fonttype: 42`), and include them at `\linewidth`. Read every number from the study's own
 tables. Red and green are never the only difference between two series.
 

@@ -199,7 +199,84 @@ function plotly(d) {
     categories: { colorway: f.colorway, extension: f["colorway-extension"], max: f.colorway.length + f["colorway-extension"].length },
     scales: { sequential: stops(f.sequential), "sequential-expression": stops(f["sequential-expression"]), diverging: stops(f.diverging) },
     volcano: { ns: f["volcano-ns"], down: f["volcano-down"], up: f["volcano-up"], key: f["key-result"], threshold: f.threshold },
+    paper: paperTokens(d),
   };
+}
+
+function paperTokens(d) {
+  const p = d.extensions.paper;
+  return {
+    colorway: p.colorway,
+    other: p.other,
+    diverging: stops(p.diverging),
+    volcano: { ns: p["volcano-ns"], down: p["volcano-down"], up: p["volcano-up"], key: p["key-result"], threshold: d.extensions.figures.threshold },
+    sizes_pt: { text: p["font-size"], "panel-label": p["panel-label-size"], "min-text": p["min-text"], axis: p["axis-width"], line: p["line-width"], marker: p["marker-size"] },
+  };
+}
+
+// Paper figures: print sizes in pt, dark axes for print, the paper colour order with a line-style cycle beside it.
+function paperStyle(d, anonymous) {
+  const f = d.extensions.figures;
+  const p = d.extensions.paper;
+  const c = d.colors;
+  const hex = (v) => v.slice(1);
+  const font = anonymous
+    ? `# Double-blind submissions: the venue's text font (NeurIPS, ICML and ICLR set Times), not Manrope.
+font.family: serif
+font.serif: Times New Roman, Times, Nimbus Roman, TeX Gyre Termes, STIXGeneral, DejaVu Serif
+mathtext.fontset: stix`
+    : `# Preprints, camera-ready papers and white papers. Double-blind submissions use omics-paper-anonymous.mplstyle.
+font.family: sans-serif
+font.sans-serif: Manrope, Arial, DejaVu Sans
+font.monospace: JetBrains Mono, DejaVu Sans Mono`;
+  const size = p["font-size"];
+  return `# ${HEADER}
+# Paper figures at print size (pt). Draw at the width the figure prints; see docs/publications.md.
+${font}
+font.size: ${size}
+axes.titlesize: ${size}
+axes.labelsize: ${size}
+xtick.labelsize: ${size}
+ytick.labelsize: ${size}
+legend.fontsize: ${size}
+figure.titlesize: ${p["panel-label-size"]}
+text.color: ${hex(f.text)}
+axes.labelcolor: ${hex(f.text)}
+axes.edgecolor: ${hex(c.grey)}
+axes.linewidth: ${p["axis-width"]}
+axes.facecolor: ${hex(f.background)}
+axes.grid: False
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.titleweight: 600
+axes.prop_cycle: cycler('color', [${p.colorway.map((v) => `'${hex(v)}'`).join(", ")}]) + cycler('linestyle', ['-', '--', ':', '-.', (0, (5, 1, 1, 1, 1, 1))])
+grid.color: ${hex(f.grid)}
+grid.linewidth: 0.5
+lines.linewidth: ${p["line-width"]}
+lines.markersize: ${p["marker-size"]}
+patch.linewidth: ${p["axis-width"]}
+errorbar.capsize: 2
+xtick.color: ${hex(c.grey)}
+ytick.color: ${hex(c.grey)}
+xtick.labelcolor: ${hex(f.text)}
+ytick.labelcolor: ${hex(f.text)}
+xtick.major.width: ${p["axis-width"]}
+ytick.major.width: ${p["axis-width"]}
+xtick.major.size: 3
+ytick.major.size: 3
+legend.frameon: False
+figure.facecolor: ${hex(f.background)}
+figure.dpi: 150
+figure.constrained_layout.use: True
+savefig.facecolor: ${hex(f.background)}
+savefig.dpi: 600
+savefig.bbox: standard
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+image.cmap: Reds
+`;
 }
 
 function mplstyle(d) {
@@ -259,6 +336,8 @@ export function build() {
     "omics.sty": sty(d),
     "omics.plotly.json": json(plotly(d)),
     "omics.mplstyle": mplstyle(d),
+    "omics-paper.mplstyle": paperStyle(d, false),
+    "omics-paper-anonymous.mplstyle": paperStyle(d, true),
     "pptx.json": json(pptx(d)),
   };
 }

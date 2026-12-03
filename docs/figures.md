@@ -1,6 +1,8 @@
 # Figures
 
-Figures carry data, and colour in a figure means something. This guide sets the colour roles, the scales, how many
+Figures carry data, and colour in a figure means something. For a figure in a paper (arXiv, a conference, a
+journal), read [publications.md](publications.md) as well: it changes the colour order, the diverging scale and the
+sizes. This guide sets the colour roles, the scales, how many
 categories a figure may show, the colour-blindness rule and the captions. The values live in
 [`tokens/omics.plotly.json`](../tokens/omics.plotly.json) and [`tokens/omics.mplstyle`](../tokens/omics.mplstyle);
 both are generated from [`DESIGN.md`](../DESIGN.md). Never copy a hex value into plotting code when you can load the

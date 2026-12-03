@@ -396,6 +396,22 @@ extensions:
     volcano-up: "#C91A6D"
     key-result: "#CC2C18"
     threshold: "#121212"
+  paper:
+    # Figures in a paper (arXiv, conference, journal). Sizes in pt at print size.
+    font-size: 9
+    panel-label-size: 10
+    min-text: 8
+    axis-width: 0.8
+    line-width: 1.2
+    marker-size: 4.5
+    # Chosen under simulated protan, deutan and tritan vision; every colour has 3:1 contrast on white.
+    colorway: ["#404040", "#CC2C18", "#0BAA6B", "#A00074", "#DE7515"]
+    other: "#8C8C8C"
+    diverging: ["#684507", "#B37903", "#F7D19C", "#FFFFFF", "#FFC3E4", "#BC6398", "#6D3958"]
+    volcano-ns: "#E0E0E0"
+    volcano-down: "#0BAA6B"
+    volcano-up: "#A00074"
+    key-result: "#CC2C18"
 ---
 
 # Omics-OS design
@@ -587,6 +603,24 @@ Figures follow the same palette, and `tokens/omics.plotly.json` and `tokens/omic
   dashed Ink lines.
 - **Captions.** Every figure has a numbered caption ("Figure 1" in documents, "fig. 01" on the web) that says what is
   shown and where the data comes from. Show the real output, never a mock-up.
+
+### Paper figures
+
+A paper is read by a reviewer, often in grayscale print or with a colour-vision deficiency, and its venue sets the
+page. Paper figures keep the grammar above and change four things. The guide is `docs/publications.md`.
+
+- **Paper order.** Five colours, chosen under simulated protan, deutan and tritan vision, each with 3:1 contrast on
+  white: `#404040 #CC2C18 #0BAA6B #A00074 #DE7515` (Graphite, red, green, berry, orange). The first four also differ in
+  grayscale. A sixth series is not told apart by colour: use marker and line style, direct labels, facets, or merge
+  it into "Other" in Ash `#8C8C8C`. The house order fails here: red and magenta look the same under tritan vision and
+  in grayscale.
+- **Paper diverging.** Amber to white to berry, `#684507 #B37903 #F7D19C #FFFFFF #FFC3E4 #BC6398 #6D3958`, equal
+  lightness and chroma on both sides. The house green-to-magenta scale loses its sign under deutan vision. Under
+  tritan vision no scale without blue keeps it, so the colour bar names both ends.
+- **Paper volcano.** Not significant `#E0E0E0`, down `#0BAA6B`, up berry `#A00074`, the key result `#CC2C18`.
+- **Type and lines.** 9 pt, the caption size of most venues; nothing below 8 pt; panel labels 10 pt bold. Axes
+  0.8 pt, data lines 1.2 pt, markers 4.5 pt. In a double-blind submission figures use the venue's text font, not
+  Manrope. `tokens/omics-paper.mplstyle` and `tokens/omics-paper-anonymous.mplstyle` apply this.
 
 ## Writing
 

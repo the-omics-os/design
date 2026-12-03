@@ -1,0 +1,49 @@
+# Generated from DESIGN.md by scripts/build-tokens.mjs. Do not edit.
+# Paper figures at print size (pt). Draw at the width the figure prints; see docs/publications.md.
+# Preprints, camera-ready papers and white papers. Double-blind submissions use omics-paper-anonymous.mplstyle.
+font.family: sans-serif
+font.sans-serif: Manrope, Arial, DejaVu Sans
+font.monospace: JetBrains Mono, DejaVu Sans Mono
+font.size: 9
+axes.titlesize: 9
+axes.labelsize: 9
+xtick.labelsize: 9
+ytick.labelsize: 9
+legend.fontsize: 9
+figure.titlesize: 10
+text.color: 121212
+axes.labelcolor: 121212
+axes.edgecolor: 636363
+axes.linewidth: 0.8
+axes.facecolor: FFFFFF
+axes.grid: False
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.titleweight: 600
+axes.prop_cycle: cycler('color', ['404040', 'CC2C18', '0BAA6B', 'A00074', 'DE7515']) + cycler('linestyle', ['-', '--', ':', '-.', (0, (5, 1, 1, 1, 1, 1))])
+grid.color: EBEBEB
+grid.linewidth: 0.5
+lines.linewidth: 1.2
+lines.markersize: 4.5
+patch.linewidth: 0.8
+errorbar.capsize: 2
+xtick.color: 636363
+ytick.color: 636363
+xtick.labelcolor: 121212
+ytick.labelcolor: 121212
+xtick.major.width: 0.8
+ytick.major.width: 0.8
+xtick.major.size: 3
+ytick.major.size: 3
+legend.frameon: False
+figure.facecolor: FFFFFF
+figure.dpi: 150
+figure.constrained_layout.use: True
+savefig.facecolor: FFFFFF
+savefig.dpi: 600
+savefig.bbox: standard
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+image.cmap: Reds
