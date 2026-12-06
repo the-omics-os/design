@@ -20,16 +20,23 @@ function parseSvg(text) {
   return body;
 }
 
-test("the three logos are present and parse", () => {
-  assert.deepEqual(logos.sort(), ["omics-os_logo_black.svg", "omics-os_logo_orange_moreSpaceAroundLogo.svg", "omics-os_logo_white.svg"]);
+test("the four logos are present and parse", () => {
+  assert.deepEqual(logos.sort(), ["omics-os_logo_black.svg", "omics-os_logo_orange_moreSpaceAroundLogo.svg", "omics-os_logo_red.svg", "omics-os_logo_white.svg"]);
   for (const f of logos) parseSvg(readFileSync(dir(`logo/${f}`), "utf8"));
 });
 
-test("the orange logo is filled with brand red #CC2C18 and nothing else", () => {
-  const svg = parseSvg(readFileSync(dir("logo/omics-os_logo_orange_moreSpaceAroundLogo.svg"), "utf8"));
-  const fills = [...svg.matchAll(/fill="([^"]+)"/g)].map((m) => m[1].toUpperCase()).filter((f) => f !== "NONE");
-  assert.ok(fills.length > 0);
-  assert.deepEqual([...new Set(fills)], ["#CC2C18"]);
+test("the red logos are filled with brand red #CC2C18 and nothing else", () => {
+  for (const f of ["omics-os_logo_orange_moreSpaceAroundLogo.svg", "omics-os_logo_red.svg"]) {
+    const svg = parseSvg(readFileSync(dir(`logo/${f}`), "utf8"));
+    const fills = [...svg.matchAll(/fill="([^"]+)"/g)].map((m) => m[1].toUpperCase()).filter((f) => f !== "NONE");
+    assert.ok(fills.length > 0, f);
+    assert.deepEqual([...new Set(fills)], ["#CC2C18"], f);
+  }
+});
+
+test("the cropped red logo is the black logo's shape", () => {
+  const path = (f) => readFileSync(dir(`logo/${f}`), "utf8").match(/ d="([^"]+)"/)[1];
+  assert.equal(path("omics-os_logo_red.svg"), path("omics-os_logo_black.svg"));
 });
 
 test("each font ships with its OFL licence and the pinned hash", () => {

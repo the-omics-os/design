@@ -9,6 +9,7 @@ in Manrope. The names and the mark are trademarks and are not covered by this re
 | File | Use |
 |---|---|
 | [`omics-os_logo_orange_moreSpaceAroundLogo.svg`](../assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg) | The default: brand red `#CC2C18` on white or light grey. The clear space is part of the file. |
+| [`omics-os_logo_red.svg`](../assets/logo/omics-os_logo_red.svg) | Brand red `#CC2C18`, cropped to the shape: for a fixed box that gives the mark its room, such as a slide header or an app icon. Add the clear space yourself. |
 | [`omics-os_logo_black.svg`](../assets/logo/omics-os_logo_black.svg) | One colour, on white or a light photo, and for one-colour print. Cropped to the shape: add the clear space yourself. |
 | [`omics-os_logo_white.svg`](../assets/logo/omics-os_logo_white.svg) | On Night (`#0B0B0B`) and the dark surfaces, on brand red, and on dark photos. Cropped to the shape. |
 
@@ -18,8 +19,8 @@ info@omics-os.com.
 
 ## Clear space and size
 
-- Keep free space around the mark of at least half its width on every side. The red file already has it; the black and
-  white files do not.
+- Keep free space around the mark of at least half its width on every side. The default red file already has it; the
+  cropped red, black and white files do not.
 - Smallest size: 16px high on screen, 5 mm in print. Below that, use the name alone.
 - **With the name**: the mark sits left of "Omics-OS", set in Manrope at weight 650 with −0.01em tracking. The shape is
   about 1.25 times the cap height of the name, and the gap between them is about the shape's width. The report template's page
