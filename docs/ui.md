@@ -98,12 +98,14 @@ installs; ligatures are off in `pre` and `code`.
 
 ## Focus
 
-A 1px solid ring in `ring` (Ash in light, Muted in dark), offset by 1px. Never remove focus without this replacement.
+A 1px solid ring in `ring` (Ash in light, Muted in dark), offset by 1px. The offset gap takes the page background:
+Tailwind's default offset colour is white, which draws a white band in dark. Never remove focus without this
+replacement.
 Filled controls add a border under forced colours, because forced colours drop backgrounds.
 
 ```html
 <button class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring
-               focus-visible:ring-offset-1 forced-colors:border">…</button>
+               focus-visible:ring-offset-1 focus-visible:ring-offset-background forced-colors:border">…</button>
 ```
 
 ## Agent components
