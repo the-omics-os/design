@@ -4,7 +4,7 @@
 
 | File | Use |
 |---|---|
-| `omics-os_logo_orange_moreSpaceAroundLogo.svg` | Default mark, brand red `#CC2C18`, with clear space built in |
+| `omics-os_logo_red_clearspace.svg` | Default mark, brand red `#CC2C18`, with clear space built in |
 | `omics-os_logo_red.svg` | Brand red `#CC2C18`, cropped to the shape; add the clear space yourself |
 | `omics-os_logo_black.svg` | One-colour mark on white or light photos |
 | `omics-os_logo_white.svg` | One-colour mark on dark backgrounds or the brand red |

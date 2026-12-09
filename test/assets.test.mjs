@@ -21,12 +21,12 @@ function parseSvg(text) {
 }
 
 test("the four logos are present and parse", () => {
-  assert.deepEqual(logos.sort(), ["omics-os_logo_black.svg", "omics-os_logo_orange_moreSpaceAroundLogo.svg", "omics-os_logo_red.svg", "omics-os_logo_white.svg"]);
+  assert.deepEqual(logos.sort(), ["omics-os_logo_black.svg", "omics-os_logo_red.svg", "omics-os_logo_red_clearspace.svg", "omics-os_logo_white.svg"]);
   for (const f of logos) parseSvg(readFileSync(dir(`logo/${f}`), "utf8"));
 });
 
 test("the red logos are filled with brand red #CC2C18 and nothing else", () => {
-  for (const f of ["omics-os_logo_orange_moreSpaceAroundLogo.svg", "omics-os_logo_red.svg"]) {
+  for (const f of ["omics-os_logo_red_clearspace.svg", "omics-os_logo_red.svg"]) {
     const svg = parseSvg(readFileSync(dir(`logo/${f}`), "utf8"));
     const fills = [...svg.matchAll(/fill="([^"]+)"/g)].map((m) => m[1].toUpperCase()).filter((f) => f !== "NONE");
     assert.ok(fills.length > 0, f);

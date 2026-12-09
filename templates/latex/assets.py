@@ -30,7 +30,7 @@ INSTANCES = [  # source, weight, family, PostScript name
     ("Manrope[wght].ttf", 600, "Manrope SemiBold", "Manrope-SemiBold"),
     ("JetBrainsMono[wght].ttf", 400, "JetBrains Mono", "JetBrainsMono-Regular"),
 ]
-LOGO = "omics-os_logo_orange_moreSpaceAroundLogo.svg"
+LOGO = "omics-os_logo_red_clearspace.svg"
 
 
 def cut(source, weight, family, psname, out):

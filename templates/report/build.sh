@@ -26,7 +26,7 @@ for md in "$@"; do
     done_figures+="|$dir|"
   fi
   (cd "$dir" && pandoc "$name.md" --from markdown --to html5 --wrap=none --template "$HERE/template.html" \
-    --css "$HERE/report.css" -V logo="$DESIGN/assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg" \
+    --css "$HERE/report.css" -V logo="$DESIGN/assets/logo/omics-os_logo_red_clearspace.svg" \
     -o "$name.html")
   profile="$(mktemp -d "${TMPDIR:-/tmp}/omics-report-chrome.XXXXXX")"
   "$chrome" --headless=new --disable-gpu --no-pdf-header-footer --allow-file-access-from-files \

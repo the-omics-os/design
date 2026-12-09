@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The mark and the name (docs/logo.md): red file with its own clear space on light, the cropped white file on dark.
 // `size` is the height of the shape itself, at least 16 px.
-import red from '../../../../assets/logo/omics-os_logo_orange_moreSpaceAroundLogo.svg'
+import red from '../../../../assets/logo/omics-os_logo_red_clearspace.svg'
 import white from '../../../../assets/logo/omics-os_logo_white.svg'
 const props = withDefaults(defineProps<{ size?: number; dark?: boolean }>(), { size: 16 })
 // Shape inside the red file: 50 % of its width, 54 % of its height; 27 % free on the left, 20 % right, 21 % top.
