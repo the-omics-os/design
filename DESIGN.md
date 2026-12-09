@@ -378,6 +378,17 @@ extensions:
     ease-fold: ease-out
     press-scale: 0.96
     rise-distance: 8px
+  layers:
+    base: 0
+    raised: 10
+    chrome: 30
+    drawer: 40
+    bar: 50
+    modal: 60
+    popover: 70
+    tour: 80
+    toast: 90
+    tooltip: 100
   figures:
     font-family: Manrope, Arial, sans-serif
     font-size: 14

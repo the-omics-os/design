@@ -56,6 +56,31 @@ describes each. Products import them from the shared folder and keep no copies o
 - **Header**: sticky, 56px, transparent until the page scrolls, then the background at 80% with a blur, no bottom
   border.
 
+## Layers
+
+Every surface that floats sits on one named layer, used as `z-(--layer-modal)`. Never write a raw `z-50` or
+`z-[100]` for a floating surface.
+
+| Token | Value | What lives here |
+|---|---|---|
+| `--layer-base` | 0 | The page, the canvas, the desktop |
+| `--layer-raised` | 10 | Sticky headers, canvas controls, badges on cards |
+| `--layer-chrome` | 30 | The rail, the top bar, docked panels |
+| `--layer-drawer` | 40 | Floating panels and windows |
+| `--layer-bar` | 50 | The command bar and the assistant's answer sheet |
+| `--layer-modal` | 60 | Dialogs, sheets, confirms, wizards |
+| `--layer-popover` | 70 | Menus, popovers, selects: they can open from a dialog |
+| `--layer-tour` | 80 | A product tour's spotlight and card |
+| `--layer-toast` | 90 | Notifications |
+| `--layer-tooltip` | 100 | Tooltips, the drag preview |
+
+- **One Escape closes one layer:** the one opened last. The layer below keeps its scroll, selection and typed text.
+- **Menus, popovers and tooltips close on an outside click.** Dialogs, sheets and confirms do not; they close by
+  their buttons and Escape, so a stray click never loses a form.
+- **Every layer that opens can close,** by a visible button as well as Escape.
+- **Focus** moves into a layer when it opens and returns to its opener when it closes. Modal layers trap it.
+  Tooltips and notifications never take it.
+
 ## Radii
 
 | Use | Class | Radius |
@@ -71,8 +96,10 @@ Buttons are 8px rectangles, never pills. Full-bleed bands are square; floating s
 
 ## Type
 
-Use the roles in `DESIGN.md` § Typography and no one-off sizes. Labels are sentence case, normal tracking and never
-below 12px. Numbers that line up use `tabular-nums`. JetBrains Mono (`font-mono`) only for what the reader types or
+Use the roles in `DESIGN.md` § Typography and no one-off sizes. `omics.css` makes each role a Tailwind class that
+sets the size, line height, weight and tracking: `text-headline-sm`, `text-body-md`, `text-body-sm`, `text-label-md`,
+`text-label-sm` and the rest. The family stays separate (`font-mono` for code). Labels are sentence case, normal
+tracking and never below 12px. Numbers that line up use `tabular-nums`. JetBrains Mono (`font-mono`) only for what the reader types or
 installs; ligatures are off in `pre` and `code`.
 
 ## Motion

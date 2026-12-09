@@ -70,6 +70,15 @@ function css(d) {
       .concat((i ? darkChart : fig.colorway.slice(0, 5)).map((v, n) => `  --chart-${n + 1}: ${v};`));
   const radius = Object.entries(d.rounded).map(([k, v]) => `  --radius-${k}: ${v};`);
   const motion = Object.entries(mo).map(([k, v]) => `  --motion-${k}: ${v};`);
+  const layers = Object.entries(d.extensions.layers).map(([k, v]) => `  --layer-${k}: ${v};`);
+  // Type roles as Tailwind classes (`text-body-sm`): size, leading, weight and tracking. The family stays with the
+  // caller (`font-mono` for code), because a `--text-*` entry cannot set it.
+  const textRoles = Object.entries(d.typography).flatMap(([role, t]) => [
+    `  --text-${role}: ${t.fontSize};`,
+    `  --text-${role}--line-height: ${t.lineHeight};`,
+    `  --text-${role}--font-weight: ${t.fontWeight};`,
+    ...(t.letterSpacing ? [`  --text-${role}--letter-spacing: ${t.letterSpacing};`] : []),
+  ]);
   // Every named colour, figure scale and alpha step, for templates that do not use the shadcn names.
   const list = (name, values) => values.map((v, n) => `  --omics-${name}-${n + 1}: ${v};`);
   const palette = [
@@ -105,6 +114,7 @@ ${vars(0).join("\n")}
   --shadow-floating: ${el.floating};
 ${radius.join("\n")}
 ${motion.join("\n")}
+${layers.join("\n")}
 ${palette.join("\n")}
 }
 
@@ -135,6 +145,7 @@ ${vars(1).join("\n")}
   --shadow-xl: var(--shadow-floating);
   --tracking-hero: ${d.typography.display.letterSpacing};
   --tracking-section: ${d.typography["headline-md"].letterSpacing};
+${textRoles.join("\n")}
 ${theme.join("\n")}
 }
 
