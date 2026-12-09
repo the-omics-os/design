@@ -61,7 +61,7 @@ with "lead with the claim" and "show the failures and denominators".
   labels, their machine is their editor with real file names, a document is a page, a duration is a bar drawn to
   scale. A named box tells them nothing they can picture. The parts are ready-made: `scene.py`, listed in
   `skills/omics-os-design/references/scenes.md`.
-- **One grammar per document.** Our side left and the reader's side right, one thing that crosses, one red object,
+- **One grammar per document.** The reader's side left and our side right, one thing that crosses, one red object,
   solid for live and dashed for not open yet, numbered steps, the same three status marks. The reader learns it in
   the first figure and reads the others in seconds.
 - **Figures carry the story, text carries the limits.** Cut each paragraph that repeats a figure. Say what is not

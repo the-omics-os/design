@@ -1,6 +1,6 @@
 """Scene parts for Omics-OS diagrams: draw the thing itself, not a box that names it.
 
-A scene shows a product screen, the reader's own machine and the one object that moves between them. Every function
+A scene shows the reader's own machine, a product screen and the one object that moves between them. Every function
 returns an SVG fragment (a string); `svg()` writes the file. Colours come from tokens/tokens.json, sizes from
 docs/diagrams.md. The catalogue with a snippet for each part is ../references/scenes.md.
 
@@ -9,9 +9,9 @@ docs/diagrams.md. The catalogue with a snippet for each part is ../references/sc
     from scene import *
 
     svg("figures/fig1.svg", 760, 120, "What the figure shows",
-        window(0, 0, 300, 118, "Product"), step(20, 50, 1, "You ask"),
-        crossing(300, 460, 60, "result", "one file", kind="key"),
-        window(460, 0, 299, 118, "Your server"))
+        window(0, 0, 300, 118, "Your server"),
+        crossing(460, 300, 60, "result", "one file", kind="key"),
+        window(460, 0, 299, 118, "Product"), step(480, 50, 1, "You ask"))
 
 Run this file to draw the specimen of every part: python3 scene.py [out.svg]
 """
@@ -176,10 +176,26 @@ def mark(cx, cy, kind):
             "planned": f'<circle cx="{cx}" cy="{cy}" r="4" fill="{WHITE}" stroke="{ASH}" stroke-dasharray="2 2"/>'}[kind]
 
 
-def status(x, y, kind, label, detail=""):
-    """Status as a grey mark and a word, never a colour; `y` is the baseline."""
+def status(x, y, kind, label, detail="", anchor="start"):
+    """Status as a grey mark and a word, never a colour; `y` is the baseline. anchor="end" ends it at `x`."""
+    if anchor == "end":
+        x -= 15 + width(label, weight=600) + (width(detail) + 6 if detail else 0)
     out = mark(x + 4.5, y - 4, kind) + text(x + 15, y, label, GRAPHITE, 600)
     return out + (text(x + 21 + width(label, weight=600), y, detail, GREY) if detail else "")
+
+
+def person(cx, cy):
+    """A person drawn as a glyph, centred on (cx, cy): someone working in the browser."""
+    return (f'<circle cx="{cx}" cy="{cy - 5}" r="3.6" fill="{GRAPHITE}"/>'
+            f'<path d="M{cx - 6.5} {cy + 6} a6.5 6.5 0 0 1 13 0 z" fill="{GRAPHITE}"/>')
+
+
+def terminal(x, y):
+    """A terminal drawn as a 16 x 12 px glyph: an agent or a script working through the command line."""
+    return (f'<rect x="{x + .5}" y="{y + .5}" width="16" height="12" rx="2.5" fill="{WHITE}" stroke="{GRAPHITE}"/>'
+            f'<path d="M{x + 4} {y + 4} l2.5 2.5 l-2.5 2.5" fill="none" stroke="{GRAPHITE}" stroke-width="1.2" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<line x1="{x + 9}" y1="{y + 9}" x2="{x + 12.5}" y2="{y + 9}" stroke="{GRAPHITE}" stroke-width="1.2" stroke-linecap="round"/>')
 
 
 # ---- Objects --------------------------------------------------------------------------------------------------------
@@ -320,7 +336,33 @@ def diff(x, y, w, removed, added, lh=16, kind="key"):
     return "".join(out) + button(x + 8, by, "Accept", "solid") + button(x + 8 + width("Accept", weight=600) + 26, by, "Reject")
 
 
+def pill(cx, y, label):
+    """A solid red tab centred on `cx` that names the one red object; set it on the object's top edge (y = top - 12)."""
+    w = round(width(label, 12, 600) + 30)
+    return (f'<rect x="{cx - w / 2}" y="{y}" width="{w}" height="24" rx="12" fill="{RED}"/>'
+            + text(cx, y + 16, label, WHITE, 600, 12, anchor="middle"))
+
+
+def lane(x, y, who, rows, indent=30, w=None):
+    """Who does it and what, in one box of a timeline: `who` in bold, `rows` (one or two lines) beside it."""
+    for row in rows:
+        if w:
+            _fits(row, w - indent - 24)
+    return text(x + 12, y, who, GRAPHITE, 600) + lines(x + 12 + indent, y, rows, fill=INK)
+
+
 # ---- Connections ----------------------------------------------------------------------------------------------------
+
+def thread(d):
+    """A thin red line along the SVG path `d` (straight segments: M, H, V): it plugs a way of working into the one
+    red object. Put a dot() at each end that touches a box."""
+    return f'<path d="{d}" fill="none" stroke="{RED}" stroke-width="1.2" stroke-linejoin="round"/>'
+
+
+def dot(x, y):
+    """The red dot at the end of a thread()."""
+    return f'<circle cx="{x}" cy="{y}" r="2.4" fill="{RED}"/>'
+
 
 def arrow(x1, y1, x2, y2, kind="plain"):
     """Straight when the ends line up, one smooth curve when they do not. key: the red path. todo: dashed."""
@@ -389,6 +431,179 @@ def plan(x, y, w, h, name, price, unit, rows, note="", kind="plain"):
     return "".join(out)
 
 
+TOGETHER_TOP = 18
+_WORD = {"live": "live", "progress": "in progress", "planned": "planned"}
+
+
+def together(people, agents, shared, h=222):
+    """Three ways of working and one shared environment: people on their own (left), agents on their own (right), and
+    both together in the middle, the one red object. Thin red threads plug each person's row into the middle, and
+    each agent through a bus into the chip where agents enter.
+      people = (title, sub, rows); a row is (name, (line, line), state), state "" or a mark: live, progress, planned
+      agents = (title, sub, names)
+      shared = dict(tab, window, heading, record, band, chips=(), entry="CLI · API"); record = ((name, what), ...),
+               band = (name, what), the quiet strip at the foot of the window
+    760 px wide and TOGETHER_TOP + h + 2 px high; the panels are `h` px high."""
+    sw, cx, cw = 206, 228, 304
+    rx, top, bottom = 760 - sw, TOGETHER_TOP, TOGETHER_TOP + h
+    wx, wy, ww, wh = cx + 10, top + 24, cw - 20, h - 34
+    head = top + 48
+    (ptitle, psub, prows), (atitle, asub, names) = people, agents
+
+    def centres(n):
+        return [head + (bottom - head) / n * (i + .5) for i in range(n)]
+
+    p = [box(0, top, sw, h, r=8), person(21, top + 21), text(36, top + 22, ptitle, INK, 600, 12.5),
+         text(36, top + 38, psub, GREY), rule(12, head + .5, sw - 12)]
+    for title in (ptitle, atitle):
+        _fits(title, sw - 48, 12.5, 600)
+    for i, (c, (name, desc, state)) in enumerate(zip(centres(len(prows)), prows)):
+        word = _WORD.get(state, "")
+        _fits(name, sw - 24 - (width(word) + 22 if word else 0), 12.5, 600)
+        for row in desc:
+            _fits(row, sw - 24)
+        p += [text(12, c - 13, name, INK, 600, 12.5), lines(12, c + 4, desc, fill=GREY)]
+        if word:
+            p.append(mark(sw - 22 - width(word), c - 17, state) + text(sw - 12, c - 13, word, GREY, anchor="end"))
+        if i:
+            p.append(rule(12, round(c - (bottom - head) / len(prows) / 2) + .5, sw - 12))
+
+    entry, record = shared.get("entry", "CLI · API"), shared["record"]
+    if 80 + 26 * (len(record) - 1) + 10 > wh - 40:
+        raise ValueError(f"{len(record)} record rows do not fit a panel {h} px high. Raise h or drop a row.")
+    p += [box(cx, top, cw, h, "key", r=10), window(wx, wy, ww, wh, shared["window"]),
+          chip(wx + ww - 8 - round(width(entry) + 16), wy + 4, entry, "plain"),
+          text(wx + 12, wy + 48, shared["heading"], INK, 600, 13)]
+    right = wx + ww - 12
+    for c in reversed(shared.get("chips", ())):
+        right -= round(width(c) + 16)
+        p.append(chip(right, wy + 35, c))
+        right -= 6
+    _fits(shared["heading"], right - wx - 12, 13, 600)
+    p.append(rule(wx + 12, wy + 59.5, wx + ww - 12))
+    for i, (name, what) in enumerate(record):
+        y = wy + 80 + 26 * i
+        _fits(name, 62, weight=600)
+        _fits(what, ww - 92)
+        p += [text(wx + 12, y, name, GRAPHITE, 600), text(wx + 80, y, what, INK)]
+        if i < len(record) - 1:
+            p.append(rule(wx + 12, y + 9.5, wx + ww - 12))
+    band, what = shared["band"]
+    _fits(f"{band}  {what}", ww - 44, weight=600)
+    p += [box(wx + 12, wy + wh - 40, ww - 24, 28, "quiet", r=5), text(wx + 22, wy + wh - 22, band, GRAPHITE, 600),
+          text(wx + 28 + width(band, weight=600), wy + wh - 22, what, GREY), pill(cx + cw / 2, top - 12, shared["tab"])]
+
+    p += [box(rx, top, sw, h, r=8), terminal(rx + 12, top + 12), text(rx + 36, top + 22, atitle, INK, 600, 12.5),
+          text(rx + 36, top + 38, asub, GREY), rule(rx + 12, head + .5, 760 - 12)]
+    for i, (c, name) in enumerate(zip(centres(len(names)), names)):
+        _fits(name, sw - 62, 12.5, 600)
+        p += [terminal(rx + 24, c - 6), text(rx + 50, c + 4, name, INK, 600, 12.5)]
+        if i:
+            p.append(rule(rx + 12, round(c - (bottom - head) / len(names) / 2) + .5, 760 - 12))
+
+    # people plug straight into the middle; agents run into a bus that rises to the chip where they enter
+    for c in centres(len(prows)):
+        p += [thread(f"M{sw} {c} H{cx}"), dot(sw, c), dot(cx, c)]
+    bus, cy = rx - 11, centres(len(names))
+    for c in cy:
+        p += [thread(f"M{rx} {c} H{bus}"), dot(rx, c)]
+    p += [thread(f"M{bus} {max(cy)} V{wy + 13} H{wx + ww - 8}"), dot(wx + ww - 8, wy + 13)]
+    return "".join(p)
+
+
+TASK_TOP = 24
+
+
+def task(ask, commands, files, steps, plan, tools, record, titles=("Your laptop", "Your laptop", "The product", "Product"),
+         out=("task", "via the CLI"), back=("result", "and its record"), note=None, reader="left"):
+    """One task told in four steps across two windows: the reader asks their agent (1), a person confirms the plan (2),
+    our agents do the work (3), and the team works from one record (4), which crosses back to the reader as files.
+      ask      = what the reader typed, as one sentence; commands = the agent's commands
+      files    = (heading, names): the files that come back to the reader
+      steps    = the four step sentences; plan = (title, detail, button); tools = ((name, detail), ...)
+      record   = (title, (line, line)), the one red object; titles = (reader heading, reader window, our heading,
+                 our window); note = (kind, label, detail): a status at the right of step 2
+      reader   = "left" (the grammar: the reader's on the left, ours on the right) or "right", for a whole document
+    760 px wide; returns (fragment, height)."""
+    if reader not in ("left", "right"):
+        raise ValueError(f"reader is 'left' or 'right', not {reader!r}")
+    rw, ow = 248, 388
+    rx, ox = (0, 760 - ow) if reader == "left" else (760 - rw, 0)
+    rin, oin = (rx + rw, ox) if reader == "left" else (rx, ox + ow)    # the window edges that face the gap
+    lo, ro = ox + 14, ox + ow - 14
+    title, detail, label = plan
+    rtitle, rows = record
+    fhead, files = files
+
+    s4 = 178 + 26 * len(tools) + 22                         # baseline of step 4
+    ch = 30 + 15 * len(rows)
+    bottom = s4 + 14 + ch + 12
+    bw = round(width(label, weight=600) + 20)
+    _fits(title, ro - lo - bw - 36, weight=600)
+    _fits(detail, ro - lo - bw - 36)
+    p = [window(ox, TASK_TOP, ow, bottom - TASK_TOP, titles[3]), step(lo + 10, 70, 2, steps[1]),
+         status(ro, 74, *note, anchor="end") if note else "",
+         box(lo, 84, ro - lo, 52), text(lo + 12, 105, title, INK, 600), text(lo + 12, 123, detail, GREY),
+         button(ro - 12 - bw, 99, label, "solid", bw), step(lo + 10, 164, 3, steps[2]),
+         *[tool(lo, 178 + 26 * i, ro - lo, name, what) for i, (name, what) in enumerate(tools)],
+         step(lo + 10, s4, 4, steps[3]), card(lo, s4 + 14, ro - lo, ch, rtitle, rows, "key")]
+
+    x, xr = rx + 14, rx + rw - 14
+    lines_ = wrap(ask, rw - 48)
+    cmd = 84 + 13 + 15 * len(lines_) + 22
+    tree_y = bottom - 12 - 16 * (len(files) - 1)
+    if cmd + 18 * (len(commands) - 1) + 16 > tree_y - 40:
+        raise ValueError("the request, its commands and the files do not fit the reader's window. Shorten the request "
+                         "or drop a command or a file.")
+    for c in commands:
+        _fits(c, rw - 28, mono=True)
+    for f in files:
+        _fits(f, rw - 28, mono=True)
+    p += [window(rx, TASK_TOP, rw, bottom - TASK_TOP, titles[1]), step(x + 10, 70, 1, steps[0]),
+          bubble(x, 84, rw - 28, lines_), *[text(x, cmd + 18 * i, c, INK, mono=True) for i, c in enumerate(commands)],
+          rule(x, tree_y - 39.5, xr), text(x, tree_y - 18, fhead, GRAPHITE, 600),
+          tree(x, tree_y, [(0, f) for f in files], lh=16),
+          text(rx, 14, titles[0], GRAPHITE, 600, 12), text(ox, 14, titles[2], GRAPHITE, 600, 12),
+          crossing(rin, oin, 110, *out), crossing(oin, rin, s4 + 14 + ch / 2, *back, "key")]
+    return "".join(p), bottom + 2
+
+
+def timeline(phases, keep):
+    """A plan in numbered steps across the top, joined by rules, with one box per phase that says who does what, and
+    at the end the one red card: what the reader keeps.
+      phases = ((when, ((who, rows), ...)), ...); keep = (when, title, checks, note)
+    Lanes line up across the boxes, so name them in the same order in each. 760 px wide; returns (fragment, height)."""
+    n, top = len(phases) + 1, 38
+    pitch = 760 / n
+    cols = [round(pitch * i) for i in range(n)]
+    slots = [max(len(lanes[j][1]) if j < len(lanes) else 1 for _, lanes in phases)
+             for j in range(max(len(lanes) for _, lanes in phases))]
+    ch = 24 + sum(15 * s + 14 for s in slots[:-1]) + 15 * (slots[-1] - 1) + 21
+    kwhen, ktitle, checks, knote = keep
+    ch = max(ch, 45 + 16 * (len(checks) - 1) + (18 if knote else 0) + 9)
+    when = [w for w, _ in phases] + [kwhen]
+    p = [step(x + 9, 20, i + 1, label, key=i == n - 1) for i, (x, label) in enumerate(zip(cols, when))]
+    for x, nx, label in zip(cols, cols[1:], when):
+        _fits(label, nx - x - 50, weight=600)
+        p.append(rule(x + 34 + width(label, weight=600), 20.5, nx - 8, SILVER))
+    for x, nx, (_, lanes) in zip(cols, cols[1:], phases):
+        p.append(box(x, top, nx - x - 10, ch))
+        y = top + 24
+        for (who, rows), s in zip(lanes, slots):
+            p.append(lane(x, y, who, rows, w=nx - x - 10))
+            y += 15 * s + 14
+    kx = cols[-1]
+    _fits(ktitle, 760 - kx - 24, 13, 600)
+    p += [box(kx, top, 760 - kx, ch, "key"), text(kx + 12, top + 24, ktitle, RED_TEXT, 600, 13)]
+    for i, row in enumerate(checks):
+        _fits(row, 760 - kx - 42)
+        p.append(check(kx + 12, top + 45 + 16 * i, row, fill=INK))
+    if knote:
+        _fits(knote, 760 - kx - 20)
+        p.append(text(kx + 12, top + 45 + 16 * (len(checks) - 1) + 18, knote, GREY))
+    return "".join(p), top + ch + 2
+
+
 # ---- Specimen -------------------------------------------------------------------------------------------------------
 
 def _label(x, y, name):
@@ -396,26 +611,26 @@ def _label(x, y, name):
 
 
 def specimen(path):
-    """Every part once, with invented content. On top a whole scene: a product window, the reader's server and the
+    """Every part once, with invented content. On top a whole scene: the reader's server, a product window and the
     one red object that crosses. Below it the remaining parts, each under the name of its function."""
     scene = [
-        text(0, 14, "The product", GRAPHITE, 600, 12), text(540, 14, "Your server", GRAPHITE, 600, 12),
-        window(0, 24, 430, 250, "Product · Example study", side=96),
-        nav(12, 70, ("Agents", "Sessions", "Projects", "Store*")),
-        step(118, 68, 1, "You ask"), bubble(108, 80, 192, wrap("Which genes change with treatment?", 172)),
-        step(118, 144, 2, "The agent works"),
-        tool(108, 156, 192, "load_counts", "6 samples"), tool(108, 182, 192, "fit_model", "paired"),
-        card(108, 214, 192, 50, "Report", "193 genes change", "key"),
-        vrule(310.5, 49, 273), tabs(322, 66, ("Files", "Checks")),
-        button(322, 80, "Validate", "solid", 96), check(322, 122, "8 of 8 checks"),
-        button(322, 134, "Download", "plain", 96), button(322, 162, "Publish", "todo", 96),
-        tree(322, 206, ((0, "report.md", "key"), (0, "tables/"), (1, "genes.csv"), (0, "notes.txt", "dim"))),
-        crossing(430, 540, 239, "report", "one file", "key"),
-        window(540, 24, 219, 250, "Terminal · your server"),
-        step(562, 68, 3, "You read it here"),
-        text(552, 98, "$ open report.md", INK, mono=True), check(552, 120, "report.md", mono=True),
-        rule(552, 136.5, 747), tree(552, 158, ((0, "data/", "dim"), (1, "counts.csv", "dim"))),
-        text(552, 262, "Your data stays here", GRAPHITE, 600)]
+        text(0, 14, "Your server", GRAPHITE, 600, 12), text(330, 14, "The product", GRAPHITE, 600, 12),
+        window(0, 24, 219, 250, "Terminal · your server"),
+        step(22, 68, 3, "You read it here"),
+        text(12, 98, "$ open report.md", INK, mono=True), check(12, 120, "report.md", mono=True),
+        rule(12, 136.5, 207), tree(12, 158, ((0, "data/", "dim"), (1, "counts.csv", "dim"))),
+        text(12, 262, "Your data stays here", GRAPHITE, 600),
+        crossing(330, 219, 239, "report", "one file", "key"),
+        window(330, 24, 430, 250, "Product · Example study", side=96),
+        nav(342, 70, ("Agents", "Sessions", "Projects", "Store*")),
+        step(448, 68, 1, "You ask"), bubble(438, 80, 192, wrap("Which genes change with treatment?", 172)),
+        step(448, 144, 2, "The agent works"),
+        tool(438, 156, 192, "load_counts", "6 samples"), tool(438, 182, 192, "fit_model", "paired"),
+        card(438, 214, 192, 50, "Report", "193 genes change", "key"),
+        vrule(640.5, 49, 273), tabs(652, 66, ("Files", "Checks")),
+        button(652, 80, "Validate", "solid", 96), check(652, 122, "8 of 8 checks"),
+        button(652, 134, "Download", "plain", 96), button(652, 162, "Publish", "todo", 96),
+        tree(652, 206, ((0, "report.md", "key"), (0, "tables/"), (1, "genes.csv"), (0, "notes.txt", "dim")))]
     parts = [
         _label(0, 304, "diff()"), diff(0, 312, 240, ("All genes change.",), ("193 of 18,000 change.",), kind="plain"),
         _label(262, 304, "table()"),
@@ -436,8 +651,37 @@ def specimen(path):
                                                    (("Data stays on your server", 0, "see the scene above"),
                                                     ("A report per question", 1, "first one delivered"),
                                                     ("A second assay", 2, "proposed"))) + "</g>"]
-    svg(path, 760, 626 + BOARD_TOP + BOARD_ROW * 3 + 2,
-        "Specimen of the scene parts: a product window, the reader's server, the object that crosses, and each part", *scene, *parts)
+    y = 626 + BOARD_TOP + BOARD_ROW * 3 + 32
+    parts += [_label(0, y, "together()  person()  terminal()  pill()  thread()  dot()"),
+              f'<g transform="translate(0 {y + 10})">' + together(
+                  ("People on their own", "in the browser",
+                   (("Collect data", ("From many public studies,", "with a curation tool."), "progress"),
+                    ("Analyse", ("On one canvas, with an", "agent alongside."), ""),
+                    ("Write reports", ("From the analyses,", "edit by edit."), ""))),
+                  ("Agents on their own", "through the command line", ("Your agent", "A second agent", "A script")),
+                  dict(tab="People and agents together", window="Product", heading="Example project",
+                       chips=("Site A", "Site B"), band=("Engine", "agents, working inside"),
+                       record=(("Datasets", "each label keeps its source"), ("Analyses", "each result keeps its steps"),
+                               ("Reports", "written from the analyses")))) + "</g>"]
+    y += 10 + TOGETHER_TOP + 222 + 2 + 30
+    fig, h = task("Find the public studies of condition Y, build one cohort and rank the genes that change in each.",
+                  ("$ product draft …", "$ product status …", "$ product export …"), ("The same record, as files", ("dataset.h5ad", "provenance.jsonl", "manifest.json")),
+                  ("You ask your agent", "A person confirms the plan", "The agents do the work", "Your team works from one record"),
+                  ("Run · example cohort", "Plan, checks and cost limit", "Start run"),
+                  (("find_studies", "finds the studies"), ("map_labels", "aligns the labels"), ("test_genes", "tests each study")),
+                  ("Example · dataset, analyses, report", ("The record your people open in the browser,", "and your agents read as files.")),
+                  titles=("Your laptop", "Terminal · your laptop", "The product", "Product · Example study"),
+                  back=("dataset", "and its record"), note=("progress", "Datasets", "in work"))
+    parts += [_label(0, y, "task()  status(anchor=\"end\")"), f'<g transform="translate(0 {y + 10})">{fig}</g>']
+    y += 10 + h + 30
+    fig, h = timeline((("Scope call", (("We", ("write down the scope",)), ("You", ("name the question", "and the pass mark")))),
+                       ("Week 1", (("We", ("open your workspace",)), ("You", ("add your team",)))),
+                       ("Weeks 2 and 3", (("We", ("build the dataset,", "analyse it")), ("You", ("review it with us",))))),
+                      ("Week 4", "Yours to keep", ("The dataset", "The analyses", "A report"), "checked against your mark"))
+    parts += [_label(0, y, "timeline()  lane()"), f'<g transform="translate(0 {y + 10})">{fig}</g>']
+    svg(path, 760, y + 10 + h,
+        "Specimen of the scene parts: a product window, the reader's server, the object that crosses, each part, and "
+        "the whole figures: three ways of working, one task in four steps, and a timeline", *scene, *parts)
 
 
 if __name__ == "__main__":

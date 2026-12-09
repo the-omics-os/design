@@ -27,3 +27,11 @@ test("a label that does not fit its box, and text below the print floor, are err
   assert.match(py('text(0, 0, "small", size=9)').stderr, /below the print floor/);
   assert.equal(py('card(0, 0, 160, 40, "Dataset", "6 samples")').status, 0);
 });
+
+test("task() keeps the reader on the left unless asked, and refuses any other side", (t) => {
+  if (!hasPython) return t.skip("python3 not found");
+  const call = (side) => `import re\nfig, h = task("Rank the genes.", ("$ p draft",), ("Files", ("a.csv",)), ("1", "2", "3", "4"), ("Run", "Plan", "Start"), (("fit", "x"),), ("Record", ("one line",)), titles=("Yours", "Reader window", "Ours", "Our window")${side})\nprint(re.search(r'<text x="([\\d.]+)"[^>]*>Reader window<', fig).group(1))`;
+  assert.equal(py(call("")).stdout.trim(), "46");
+  assert.equal(py(call(', reader="right"')).stdout.trim(), "558");
+  assert.match(py(call(', reader="top"')).stderr, /reader is 'left' or 'right'/);
+});
