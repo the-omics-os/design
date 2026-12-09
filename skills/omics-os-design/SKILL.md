@@ -25,7 +25,7 @@ Paths below are relative to the design repository root. Find it in this order:
    `https://raw.githubusercontent.com/the-omics-os/design/<commit>/<path>` at the pinned commit below. A folder in
    the table is a template: fetch the guide first; it names the files in the folder to fetch.
 
-Pinned commit: `f0b3a96a78e1fb34bbf775378d7fd74a04cb0894`
+Pinned commit: `79cdc5f3489ba72aca8306f0e5b721b87f301859`
 (the published commit of this repository; it moves when the guides or templates change).
 
 ## 3. Read the guide, then only its files
