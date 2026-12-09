@@ -33,6 +33,9 @@ One copy of each, styled only with the tokens: button, input, card, panel, badge
 step tabs, collapsible, switch, skeleton, code block, the tool-step row and the empty state. `DESIGN.md` § Components
 describes each. Products import them from the shared folder and keep no copies of their own.
 
+Never hand-build an overlay, a menu, a confirm, or a loading, empty or error state in a page. Use the product's
+shared library. `components.md` gives each shared pattern's anatomy, states and words.
+
 ## Structure
 
 - **Sections are a hairline and air.** One 1px top border in `border` (the text colour at 10%) with 40–48px above the
@@ -130,10 +133,30 @@ Tailwind's default offset colour is white, which draws a white band in dark. Nev
 replacement.
 Filled controls add a border under forced colours, because forced colours drop backgrounds.
 
+- **Never the tenant colour.** Ash reaches 3.4:1 on white, and the dark ring reaches 7.8:1 on black. A tenant's
+  colour cannot promise 3:1 on every surface it meets, so focus stays neutral on every host.
+- **A row or cell inside a scrolling list** uses an inset 1px outline in `ring` instead
+  (`outline-1 -outline-offset-1 outline-ring`), because a ring outside it is clipped.
+
 ```html
 <button class="focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring
                focus-visible:ring-offset-1 focus-visible:ring-offset-background forced-colors:border">…</button>
 ```
+
+## Notifications
+
+A notification starts with one word, then one sentence. The word comes from what happened, not from the call that
+shows it:
+
+| What happened | Word |
+|---|---|
+| The action finished | Done |
+| It is still going (shown only after 400 ms) | Working |
+| It did not happen | Failed, with Retry where trying again can help |
+| It finished with a caveat | Done, with the caveat named |
+| A report that is not about a finished action | no word |
+
+A notification never takes focus and never asks a question. A question is a confirm.
 
 ## Agent components
 

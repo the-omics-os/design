@@ -39,6 +39,7 @@ Pinned commit: `b8240ab940914bb357a6523a20a8ac6847eca6e7`
 | Figure, chart or plot | `docs/figures.md` | Plotly: `tokens/omics.plotly.json`; matplotlib: `tokens/omics.mplstyle` |
 | Diagram | `docs/diagrams.md` | `templates/diagrams/example.svg`; for a scene (a product or a flow shown to a reader outside the company): `skills/omics-os-design/references/scenes.md`, then `skills/omics-os-design/scripts/scene.py` |
 | Product interface | `docs/ui.md` | `tokens/omics.css`; Tailwind v3: `tokens/tailwind.json` |
+| Interface component (a menu, dialog, confirm, empty, error or loading state, settings row) | `docs/components.md` | `tokens/omics.css`; read `docs/ui.md` first |
 | Video | `docs/video.md` | none |
 | Copy (site, email, docs, deck text) | `docs/voice.md` | none |
 | Logo | `docs/logo.md` | `assets/logo/` |
